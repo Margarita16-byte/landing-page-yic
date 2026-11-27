@@ -47,7 +47,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..800&family=Jost:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500..800&family=Jost:wght@400..700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
@@ -65,17 +65,17 @@
     --line-dark:rgba(255,255,255,.2);
     --ease-out:cubic-bezier(.23,1,.32,1);
     --ease-in-out:cubic-bezier(.77,0,.175,1);
-    --display:'Bodoni Moda','Didot',serif;
+    --display:'League Spartan','Jost',sans-serif;
     --sans:'Jost','Helvetica Neue',sans-serif;
     --arch:999px 999px 28px 28px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;scroll-padding-top:90px;}
   body{font-family:var(--sans);font-weight:450;font-size:1.08rem;color:var(--ink);line-height:1.7;background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.1;letter-spacing:0;text-wrap:balance;color:var(--ink);font-variation-settings:"opsz" 12;}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.08;letter-spacing:-.012em;text-wrap:balance;color:var(--ink);}
   h3,h4{font-family:var(--sans);font-weight:500;letter-spacing:0;line-height:1.3;font-variation-settings:normal;}
-  h2{font-size:clamp(2.3rem,4.8vw,4.1rem);}
-  h2 em,h1 em{font-style:normal;font-weight:600;color:var(--blue);}
+  h2{font-size:clamp(2.1rem,4.2vw,3.5rem);}
+  h2 em,h1 em{font-style:normal;font-weight:700;color:var(--blue);}
   .dark h2 em,.dark h1 em,.hero h1 em{color:var(--gold-soft);}
   p{text-wrap:pretty;}
   a{text-decoration:none;color:inherit;}
@@ -171,7 +171,7 @@
   @keyframes spin{to{transform:rotate(360deg);}}
   @keyframes fadeScale{from{opacity:0;transform:scale(.9);}}
   .hero .brandname{font-size:clamp(.82rem,1.3vw,1.02rem);font-weight:600;letter-spacing:.42em;text-transform:uppercase;margin-bottom:22px;color:#fff;padding-left:.42em;animation:rise 1000ms var(--ease-out) 250ms backwards;}
-  .hero h1{text-shadow:0 2px 36px rgba(4,14,28,.45);font-size:clamp(2.7rem,6.2vw,5.2rem);color:#fff;max-width:20ch;margin-bottom:22px;font-weight:600;letter-spacing:-.005em;}
+  .hero h1{text-shadow:0 2px 36px rgba(4,14,28,.45);font-size:clamp(2.5rem,5.4vw,4.7rem);color:#fff;max-width:21ch;margin-bottom:22px;font-weight:700;letter-spacing:-.012em;}
   .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .12em;margin:0 -.04em -.12em;}
   .hero h1 .w > span{display:inline-block;animation:wordUp 1100ms var(--ease-out) backwards;animation-delay:calc(380ms + var(--i)*90ms);}
   @keyframes wordUp{from{transform:translateY(105%);}}
@@ -199,14 +199,14 @@
   .strip{background:var(--gold);color:var(--navy-deep);padding:19px 0;overflow:hidden;position:relative;z-index:3;}
   .strip-track{display:flex;width:max-content;animation:scroll 40s linear infinite;}
   .strip:hover .strip-track{animation-play-state:paused;}
-  .strip-group{display:flex;flex-shrink:0;align-items:center;gap:48px;padding-right:48px;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.02em;}
+  .strip-group{display:flex;flex-shrink:0;align-items:center;gap:48px;padding-right:48px;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:.08em;text-transform:uppercase;}
   .strip-group span{display:inline-flex;align-items:center;gap:48px;}
   .strip-group span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--navy-deep);flex-shrink:0;}
   @keyframes scroll{to{transform:translateX(-50%);}}
 
   /* ABOUT */
   .about-top{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:end;margin-bottom:90px;}
-  .about-top h2{font-size:clamp(2.4rem,5.4vw,4.6rem);}
+  .about-top h2{font-size:clamp(2.2rem,4.8vw,4rem);}
   .about-top p{color:var(--muted);margin-bottom:16px;font-weight:500;font-size:1.15rem;}
   .about-photos{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:28px;align-items:start;}
   .about-photos .ph{aspect-ratio:3/4.3;}
@@ -215,7 +215,7 @@
   .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:100px;border-top:1px solid var(--line);}
   .stat{padding:34px 28px 0 0;}
   .stat + .stat{padding-left:28px;border-left:1px solid var(--line);}
-  .stat strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(3.2rem,6.4vw,5.6rem);line-height:1;color:var(--navy);letter-spacing:-.02em;}
+  .stat strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3.4rem,6.6vw,5.6rem);line-height:1;color:var(--navy);letter-spacing:-.03em;}
   .stat span{display:block;margin-top:10px;color:var(--muted);font-size:.98rem;max-width:22ch;}
 
   /* PROGRAMAS */
@@ -233,7 +233,7 @@
   .card{flex:0 0 clamp(270px,26vw,340px);scroll-snap-align:start;position:relative;aspect-ratio:3/4.7;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 28px;isolation:isolate;border-radius:var(--arch);overflow:hidden;background:var(--navy);}
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1400ms var(--ease-out);}
   .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,27,48,0) 40%,rgba(10,27,48,.9) 100%);}
-  .card h3{font-family:var(--display);font-weight:600;font-size:1.6rem;color:#fff;margin-bottom:8px;line-height:1.12;}
+  .card h3{font-family:var(--display);font-weight:700;font-size:1.6rem;color:#fff;margin-bottom:8px;line-height:1.12;}
   .card p{font-size:.95rem;color:#f0f5fa;line-height:1.5;}
   .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold-soft);}
   .card .go svg{width:16px;height:16px;transition:transform 300ms var(--ease-out);}
@@ -246,22 +246,31 @@
   .unis-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start;}
   .unis-grid h2{font-size:clamp(2.3rem,4.8vw,4rem);margin-bottom:26px;}
   .unis-grid .lead + .lead{margin-top:16px;}
-  .becas{display:flex;gap:50px;margin-top:46px;padding-top:34px;border-top:1px solid var(--line-dark);}
-  .beca strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(4rem,7.6vw,6.6rem);line-height:.95;color:var(--gold-soft);letter-spacing:-.03em;}
-  .beca span{display:block;margin-top:12px;color:#fff;font-size:1rem;max-width:18ch;line-height:1.4;}
   .fine{font-size:.8rem;color:#c8d7e6!important;margin-top:20px;}
   .uni-list h3{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px;font-weight:600;}
   .uni{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:19px 0;border-bottom:1px solid var(--line-dark);transition:padding 400ms var(--ease-out);}
-  .uni b{font-family:var(--display);font-weight:600;font-size:1.5rem;color:#fff;letter-spacing:-.005em;}
+  .uni b{font-family:var(--display);font-weight:700;font-size:1.3rem;color:#fff;letter-spacing:0;}
   .uni small{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#c8d7e6;white-space:nowrap;}
   @media (hover:hover) and (pointer:fine){.uni:hover{padding-left:14px;}}
-  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:80px;}
-  .chip{padding:13px 24px;border-radius:60px;border:1px solid var(--line-dark);font-size:.95rem;color:#e6eef7;}
-  .chips-title{margin-top:80px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
-  .chips-title + .chips{margin-top:20px;}
-  .fair{margin-top:80px;border:1px solid var(--line-dark);border-radius:36px;padding:48px 52px;display:grid;grid-template-columns:1.4fr auto;gap:36px;align-items:center;background:linear-gradient(120deg,rgba(13,98,163,.28),rgba(13,98,163,.05));}
-  .fair h3{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:600;margin-bottom:12px;}
-  .fair p{max-width:60ch;}
+  .becas-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px;}
+  .beca-card{position:relative;aspect-ratio:4/5;border-radius:26px 26px 26px 80px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 22px;background:var(--navy);}
+  .beca-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+  .beca-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,22,40,.05) 20%,rgba(8,22,40,.92) 100%);}
+  .beca-card small{font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);}
+  .beca-card strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(4rem,7vw,6rem);line-height:.92;color:#fff;letter-spacing:-.04em;text-shadow:0 4px 30px rgba(0,0,0,.45);}
+  .beca-card span{display:block;margin-top:6px;font-weight:600;font-size:1.05rem;color:#fff;}
+  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:100px;border-top:1px solid var(--line-dark);}
+  .val{padding:36px 28px 0 0;}
+  .val + .val{padding-left:28px;border-left:1px solid var(--line-dark);}
+  .val h3{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,2.4vw,2rem);color:#fff;margin-bottom:10px;}
+  .val h3::before{content:"";display:block;width:34px;height:3px;background:var(--gold-soft);margin-bottom:20px;}
+  .val p{font-size:1rem;font-weight:500;color:#e6eef7;max-width:20ch;}
+  .fair2{position:relative;margin-top:100px;border-radius:40px 40px 40px 150px;overflow:hidden;isolation:isolate;min-height:400px;display:flex;align-items:center;padding:64px 64px;}
+  .fair2 > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;}
+  .fair2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,22,40,.96) 0%,rgba(8,22,40,.82) 46%,rgba(8,22,40,.2) 100%);}
+  .fair2 h3{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.05;color:#fff;max-width:15ch;margin-bottom:16px;}
+  .fair2 p{color:#f0f5fa;max-width:38ch;margin-bottom:28px;font-weight:500;}
+  .fair2 .mailto{display:block;margin-top:16px;font-size:.95rem;color:#e6eef7;font-weight:500;}
 
   /* DESTINOS */
   .destinos-head{max-width:700px;margin-bottom:70px;}
@@ -271,7 +280,7 @@
   .dtop:nth-child(2){margin-top:56px;}
   .dtop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1400ms var(--ease-out);}
   .dtop::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,27,48,0) 42%,rgba(10,27,48,.92) 100%);}
-  .dtop h3{font-family:var(--display);font-weight:600;font-size:2.4rem;color:#fff;}
+  .dtop h3{font-family:var(--display);font-weight:700;font-size:2.4rem;color:#fff;}
   .dtop p{font-size:.95rem;color:#f0f5fa;line-height:1.5;max-width:30ch;}
   .tag{align-self:flex-start;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:40px;font-weight:600;}
   @media (hover:hover) and (pointer:fine){.dtop:hover img{transform:scale(1.07);}}
@@ -292,7 +301,7 @@
   .service-item .ic svg{width:21px;height:21px;}
   @media (hover:hover) and (pointer:fine){.service-item:hover{transform:translateX(7px);} .service-item:hover .ic{background:var(--gold);color:var(--navy-deep);}}
   .why{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:100px;padding-top:56px;border-top:1px solid var(--line);}
-  .why h3{font-family:var(--display);font-size:1.7rem;font-weight:600;margin-bottom:12px;}
+  .why h3{font-family:var(--display);font-size:1.7rem;font-weight:700;margin-bottom:12px;}
   .why p{color:var(--muted);font-size:1rem;}
 
   /* CAMPEONES */
@@ -304,7 +313,7 @@
   .win span.i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy-deep);display:flex;align-items:center;justify-content:center;}
   .win svg{width:18px;height:18px;}
   .champs h2{font-size:clamp(2.2rem,4.4vw,3.7rem);margin-bottom:30px;}
-  .champs .big{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.4;color:#fff;margin-bottom:20px;font-weight:600;}
+  .champs .big{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.4;color:#fff;margin-bottom:20px;font-weight:700;}
   .champs p + p{margin-top:14px;}
   .champs-photos{position:relative;aspect-ratio:1/1.05;}
   .champs-photos .ph{position:absolute;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);}
@@ -334,7 +343,7 @@
   .member .ph img{object-position:50% 20%;transform:scale(1.04);}
   .member .ph img[src*="carlos"]{transform:scale(1.14);object-position:50% 40%;}
   .member .ph img[src*="azucena"],.member .ph img[src*="melany"]{transform:scale(1.08);object-position:50% 30%;}
-  .member h3{font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:4px;}
+  .member h3{font-family:var(--display);font-size:1.3rem;font-weight:700;margin-bottom:4px;}
   .member .role{color:var(--blue);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
 
   /* CONTACTO */
@@ -345,7 +354,7 @@
   .cl .ic{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .cl .ic svg{width:24px;height:24px;}
   .cl small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
-  .cl b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--navy);line-height:1.3;overflow-wrap:anywhere;}
+  .cl b{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--navy);line-height:1.3;overflow-wrap:anywhere;}
   .cl.addr b{font-family:var(--sans);font-size:1.02rem;font-weight:400;color:var(--ink);}
   @media (hover:hover) and (pointer:fine){a.cl:hover{padding-left:16px;}}
   .social-row{display:flex;gap:12px;margin-top:30px;}
@@ -354,7 +363,7 @@
   .social-row a:active{transform:scale(.94);}
   @media (hover:hover) and (pointer:fine){.social-row a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px);}}
   .form-wrap{background:var(--mist);border-radius:var(--arch);border-bottom-left-radius:40px;border-bottom-right-radius:40px;padding:90px 44px 54px;position:relative;}
-  .form-wrap h3{font-family:var(--display);font-size:1.8rem;font-weight:600;text-align:center;margin-bottom:6px;}
+  .form-wrap h3{font-family:var(--display);font-size:1.8rem;font-weight:700;text-align:center;margin-bottom:6px;}
   .form-wrap .sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:22px;}
   .form-note{font-size:.84rem;color:var(--muted);margin-top:16px;text-align:center;}
 
@@ -363,7 +372,7 @@
   .footer-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:70px;}
   .footer-brand .badge{width:110px;height:110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
   .footer-brand .badge img{width:76px;}
-  .footer-brand .wordmark{font-family:var(--display);font-size:clamp(2.2rem,6vw,4.6rem);color:#fff;font-weight:600;letter-spacing:-.01em;line-height:1.05;}
+  .footer-brand .wordmark{font-family:var(--display);font-size:clamp(2.2rem,6vw,4.6rem);color:#fff;font-weight:700;letter-spacing:-.01em;line-height:1.05;}
   .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding-top:50px;border-top:1px solid var(--line-dark);margin-bottom:46px;}
   footer h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px;font-weight:600;}
   footer li{margin-bottom:10px;font-size:.98rem;}
@@ -399,7 +408,10 @@
     .dtop:nth-child(3){grid-column:span 2;aspect-ratio:16/10;border-radius:200px 200px 28px 28px;}
     .why{grid-template-columns:1fr;gap:34px;}
     .programs-head{flex-direction:column;align-items:flex-start;}
-    .fair{grid-template-columns:1fr;padding:38px 32px;}
+    .fair2{padding:48px 36px;min-height:340px;}
+    .values{grid-template-columns:1fr 1fr;margin-top:80px;}
+    .val:nth-child(3){padding-left:0;border-left:none;}
+    .val:nth-child(n+3){margin-top:40px;}
     .champs-photos{max-width:560px;margin:0 auto;width:100%;}
     .footer-grid{grid-template-columns:1fr;gap:36px;}
   }
@@ -428,7 +440,13 @@
     .stat{padding:26px 0;}
     .stat + .stat{padding-left:0;border-left:none;border-top:1px solid var(--line);}
     .rail-ctrl{display:none;}
-    .becas{gap:30px;}
+    .becas-grid{gap:12px;}
+    .beca-card{padding:18px 16px;}
+    .values{grid-template-columns:1fr;}
+    .val,.val + .val{padding:28px 0 0;border-left:none;}
+    .val + .val{border-top:1px solid var(--line-dark);margin-top:28px;}
+    .val:nth-child(n+3){margin-top:28px;}
+    .val p{max-width:none;}
     .uni b{font-size:1.25rem;}
     .uni{flex-direction:column;gap:2px;align-items:flex-start;}
     .dtop-grid{grid-template-columns:1fr;gap:22px;}
@@ -440,7 +458,8 @@
     .team-grid{gap:44px 20px;}
     .member{width:calc(50% - 10px);max-width:200px;}
     .form-wrap{padding:84px 22px 42px;}
-    .fair{padding:30px 24px;border-radius:28px;}
+    .fair2{padding:40px 24px;border-radius:28px 28px 28px 80px;}
+    .fair2::after{background:linear-gradient(180deg,rgba(8,22,40,.9) 0%,rgba(8,22,40,.88) 100%);}
     .wa{right:14px;bottom:14px;padding:6px 18px 6px 6px;}
     .wa img{width:40px;height:40px;}
   }
@@ -536,13 +555,13 @@
     <div class="about-top">
       <h2 class="reveal">Transformamos vidas por medio de la <em>educación internacional.</em></h2>
       <div>
-        <p class="reveal" style="--d:100ms">Somos representantes de reconocidas instituciones educativas y, desde hace más de 15 años, orientamos a estudiantes y familias en Ecuador para que vivan una experiencia internacional con respaldo.</p>
-        <p class="reveal" style="--d:160ms">Trabajamos con grupos de colegio y con personas individuales. Primero escuchamos sus intereses y luego proponemos, con claridad, la alternativa que más le conviene, desde la elección del programa hasta el regreso a casa.</p>
+        <p class="reveal" style="--d:100ms">Somos representantes de reconocidas instituciones educativas. Desde hace más de 15 años orientamos a estudiantes y familias en Ecuador para que vivan una experiencia internacional con respaldo.</p>
+        <p class="reveal" style="--d:160ms">Ofrecemos programas grupales para colegios y programas individuales, con acompañamiento desde la elección hasta el regreso a casa.</p>
       </div>
     </div>
     <div class="about-photos">
       <div class="ph arch reveal-clip"><img src="images/fotos/lasalle-tipico.jpg" alt="Estudiantes YIC con trajes típicos ecuatorianos en una presentación cultural" loading="eager" fetchpriority="low" decoding="async" style="object-position:48% 50%"></div>
-      <div class="ph arch reveal-clip" style="--d:140ms"><img src="images/experiencia-1.jpeg" alt="Delegación de estudiantes YIC con artesanías y dulces típicos de Ecuador" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 50%"></div>
+      <div class="ph arch reveal-clip" style="--d:140ms"><img src="images/fotos/trafalgar-apch.jpg" alt="Estudiantes YIC sentados en Trafalgar Square, Londres" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 50%"></div>
       <div class="ph arch reveal-clip" style="--d:280ms"><img src="images/fotos/clase-lasalle-1.jpg" alt="Estudiantes YIC en clase durante su programa en el exterior" loading="eager" fetchpriority="low" decoding="async" width="900" height="1600"></div>
     </div>
     <div class="stats">
@@ -558,7 +577,7 @@
     <div class="programs-head">
       <div>
         <h2 class="reveal">Un programa para cada <em>sueño</em></h2>
-        <p class="lead reveal" style="--d:100ms;margin-top:22px">Cursos de idioma, campamentos de verano, programas preuniversitarios y educación superior. Cuéntenos su objetivo y coordinamos la mejor ruta.</p>
+        <p class="lead reveal" style="--d:100ms;margin-top:22px">Idiomas, campamentos de verano, preuniversitarios y educación superior. Cuéntenos su objetivo y coordinamos la mejor ruta.</p>
       </div>
       <div class="rail-ctrl reveal" style="--d:160ms">
         <button type="button" data-rail="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -580,11 +599,10 @@
     <div class="unis-grid">
       <div>
         <h2 class="reveal">Universidades e instituciones <em>aliadas</em></h2>
-        <p class="lead reveal" style="--d:80ms">Somos representantes de reconocidas instituciones educativas y tenemos acceso a una oferta de más de 500 universidades en distintos destinos del mundo. Con gusto orientamos a cada estudiante hacia la que mejor se ajuste a su perfil y a sus objetivos.</p>
-        <p class="lead reveal" style="--d:130ms">Contamos con oportunidades académicas en Portugal, Reino Unido, Canadá, Francia, Alemania y Estados Unidos.</p>
-        <div class="becas reveal" style="--d:180ms">
-          <div class="beca"><strong>80%</strong><span>Becas de hasta el 80% en Portugal</span></div>
-          <div class="beca"><strong>40%</strong><span>Becas de hasta el 40% en Inglaterra</span></div>
+        <p class="lead reveal" style="--d:80ms">Tenemos acceso a más de 500 universidades en el mundo. Con gusto orientamos a cada estudiante hacia la que mejor se ajuste a su perfil.</p>
+        <div class="becas-grid">
+          <div class="beca-card reveal-clip"><img src="images/fotos/aveiro-2.jpg" alt="Estudiante YIC en Aveiro, Portugal" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 30%"><small>Becas de hasta</small><strong>80%</strong><span>en Portugal</span></div>
+          <div class="beca-card reveal-clip" style="--d:140ms"><img src="images/fotos/inglaterra-apch-1.jpg" alt="Estudiantes YIC frente al castillo de Windsor, Inglaterra" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 40%"><small>Becas de hasta</small><strong>40%</strong><span>en Inglaterra</span></div>
         </div>
         <p class="fine reveal" style="--d:220ms">Aplican requisitos y condiciones según cada institución y programa.</p>
       </div>
@@ -601,21 +619,20 @@
         <div class="uni reveal" style="--d:250ms"><b>Schiller University</b><small>Estados Unidos</small></div>
       </div>
     </div>
-    <p class="chips-title reveal">También disponemos de programas de</p>
-    <div class="chips">
-      <span class="chip reveal">Educación superior y carreras universitarias en el exterior</span>
-      <span class="chip reveal" style="--d:40ms">Programas de idiomas</span>
-      <span class="chip reveal" style="--d:80ms">Campamentos de verano</span>
-      <span class="chip reveal" style="--d:120ms">Programas preuniversitarios</span>
-      <span class="chip reveal" style="--d:160ms">Experiencias académicas internacionales</span>
-      <span class="chip reveal" style="--d:200ms">Otras alternativas de formación y preparación internacional</span>
+    <div class="values">
+      <div class="val reveal"><h3>Transparencia</h3><p>Información clara en cada paso.</p></div>
+      <div class="val reveal" style="--d:80ms"><h3>Integridad</h3><p>Honestidad en cada recomendación.</p></div>
+      <div class="val reveal" style="--d:160ms"><h3>Empatía</h3><p>Escuchamos antes de proponer.</p></div>
+      <div class="val reveal" style="--d:240ms"><h3>Compromiso</h3><p>A su lado hasta el regreso a casa.</p></div>
     </div>
-    <div class="fair reveal">
+    <div class="fair2 reveal">
+      <img src="images/apch/apch-escenario.jpg" alt="" loading="eager" fetchpriority="low" decoding="async">
       <div>
-        <h3>¿Su institución organiza ferias académicas o universitarias?</h3>
-        <p>Nos ponemos a su disposición para ser considerados en las próximas ferias. Estaremos encantados de participar y brindar a sus estudiantes información y asesoría sobre diferentes alternativas de formación internacional.</p>
+        <h3>¿Su institución organiza ferias académicas?</h3>
+        <p>Participemos juntos y llevemos asesoría internacional a sus estudiantes.</p>
+        <a href="mailto:info@yourinternationalchoice.com?subject=Feria%20acad%C3%A9mica%20o%20universitaria&body=Buenos%20d%C3%ADas%2C%20nos%20gustar%C3%ADa%20coordinar%20la%20participaci%C3%B3n%20de%20Your%20International%20Choice%20en%20la%20pr%C3%B3xima%20feria%20de%20su%20instituci%C3%B3n." class="btn"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 6.5l8 6.2 8-6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Escríbanos al correo</a>
+        <span class="mailto">info@yourinternationalchoice.com</span>
       </div>
-      <a href="https://wa.me/593967904455" target="_blank" rel="noopener" class="btn">Coordinemos una visita <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
@@ -647,7 +664,7 @@
     <div class="services-grid">
       <div class="services-side">
         <h2 class="reveal">Le acompañamos en <em>todo</em></h2>
-        <p class="lead reveal" style="--d:80ms">Nos encargamos de los trámites para que usted se concentre en lo importante: su experiencia. Visas, seguros, pasajes y más, con un solo equipo.</p>
+        <p class="lead reveal" style="--d:80ms">Nos encargamos de los trámites para que usted se concentre en su experiencia.</p>
         <div class="ph arch reveal-clip" style="--d:160ms"><img src="images/fotos/profes-lasalle.jpg" alt="Asesoras de YIC acompañando a estudiantes en el exterior" loading="eager" fetchpriority="low" decoding="async" width="900" height="1600"></div>
       </div>
       <ul class="services-list">
