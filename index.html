@@ -47,7 +47,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..800&family=Jost:wght@400..700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
@@ -60,7 +60,7 @@
     --white:#ffffff;
     --mist:#eef3f8;
     --ink:#132740;
-    --muted:#485b73;
+    --muted:#2f4259;
     --line:rgba(19,39,64,.14);
     --line-dark:rgba(255,255,255,.2);
     --ease-out:cubic-bezier(.23,1,.32,1);
@@ -71,11 +71,11 @@
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;scroll-padding-top:90px;}
-  body{font-family:var(--sans);font-weight:400;font-size:1.06rem;color:var(--ink);line-height:1.7;background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-  h1,h2,h3,h4{font-family:var(--display);font-weight:500;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;color:var(--ink);font-variation-settings:"opsz" 72;}
+  body{font-family:var(--sans);font-weight:450;font-size:1.08rem;color:var(--ink);line-height:1.7;background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.1;letter-spacing:0;text-wrap:balance;color:var(--ink);font-variation-settings:"opsz" 12;}
   h3,h4{font-family:var(--sans);font-weight:500;letter-spacing:0;line-height:1.3;font-variation-settings:normal;}
   h2{font-size:clamp(2.3rem,4.8vw,4.1rem);}
-  h2 em,h1 em{font-style:normal;font-weight:400;color:var(--blue);}
+  h2 em,h1 em{font-style:normal;font-weight:600;color:var(--blue);}
   .dark h2 em,.dark h1 em,.hero h1 em{color:var(--gold-soft);}
   p{text-wrap:pretty;}
   a{text-decoration:none;color:inherit;}
@@ -93,13 +93,13 @@
   section{position:relative;padding:130px 0;}
   .dark{background:var(--navy-deep);color:#e6eef7;}
   .dark h2,.dark h3,.dark h4{color:#fff;}
-  .dark p{color:#c9d8e8;}
+  .dark p{color:#e6eef7;}
   .lead{font-size:1.15rem;color:var(--muted);max-width:56ch;}
-  .dark .lead{color:#c9d8e8;}
-  .label{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;}
+  .dark .lead{color:#e6eef7;}
+  .label{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;}
 
   /* BUTTONS */
-  .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;background:var(--gold);color:var(--navy-deep);font-family:var(--sans);font-weight:500;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;border-radius:60px;border:1.5px solid var(--gold);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 220ms ease,color 220ms ease,border-color 220ms ease;}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:16px 32px;background:var(--gold);color:var(--navy-deep);font-family:var(--sans);font-weight:600;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;border-radius:60px;border:1.5px solid var(--gold);cursor:pointer;transition:transform 160ms var(--ease-out),background-color 220ms ease,color 220ms ease,border-color 220ms ease;}
   .btn svg{width:18px;height:18px;transition:transform 300ms var(--ease-out);}
   .btn:active{transform:scale(.97);}
   .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);}
@@ -120,8 +120,9 @@
   /* REVEAL */
   .js .reveal{opacity:0;transform:translateY(30px);transition:opacity 900ms var(--ease-out),transform 900ms var(--ease-out);transition-delay:var(--d,0ms);}
   .js .reveal.in{opacity:1;transform:none;}
-  .js .reveal-clip{clip-path:inset(100% 0 0 0);transform:translateY(24px);transition:clip-path 1300ms var(--ease-in-out),transform 1300ms var(--ease-out);transition-delay:var(--d,0ms);}
-  .js .reveal-clip.in{clip-path:inset(0 0 0 0);transform:none;}
+  .js .reveal-clip > img{clip-path:inset(100% 0 0 0);transform:scale(1.14);transition:clip-path 1300ms var(--ease-in-out),transform 1700ms var(--ease-out);transition-delay:var(--d,0ms);}
+  .js .reveal-clip.in > img{clip-path:inset(0 0 0 0);transform:scale(1);}
+  @media (hover:hover) and (pointer:fine){.js .reveal-clip.in:hover > img{transform:scale(1.05);transition:transform 1200ms var(--ease-out);}}
 
   /* TOP BAR + HEADER */
   .topbar{background:var(--navy-deep);color:#c9d8e8;font-size:.82rem;letter-spacing:.04em;position:relative;z-index:1100;}
@@ -139,9 +140,9 @@
   .logo{display:flex;align-items:center;gap:12px;}
   .logo .mark{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .logo img{height:34px;width:auto;}
-  .logo-text{font-family:var(--sans);font-weight:500;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;line-height:1.35;}
+  .logo-text{font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;line-height:1.35;}
   nav ul{display:flex;gap:34px;align-items:center;}
-  nav a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;position:relative;padding:6px 0;}
+  nav a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#fff;position:relative;padding:6px 0;}
   nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold-soft);transform:scaleX(0);transform-origin:left;transition:transform 350ms var(--ease-out);}
   @media (hover:hover) and (pointer:fine){nav a:not(.nav-cta):hover::after{transform:scaleX(1);}}
   .nav-cta{background:var(--gold);color:var(--navy-deep)!important;padding:11px 24px!important;border-radius:60px;transition:transform 160ms var(--ease-out),background-color 220ms ease;}
@@ -169,13 +170,13 @@
   .orbit .spin svg{position:absolute;left:50%;top:0;width:30px;height:30px;transform:translate(-50%,-50%) rotate(90deg);color:var(--gold-soft);}
   @keyframes spin{to{transform:rotate(360deg);}}
   @keyframes fadeScale{from{opacity:0;transform:scale(.9);}}
-  .hero .brandname{font-size:clamp(.82rem,1.3vw,1.02rem);font-weight:500;letter-spacing:.42em;text-transform:uppercase;margin-bottom:22px;color:#fff;padding-left:.42em;animation:rise 1000ms var(--ease-out) 250ms backwards;}
-  .hero h1{text-shadow:0 2px 36px rgba(4,14,28,.45);font-size:clamp(2.7rem,6.2vw,5.2rem);color:#fff;max-width:20ch;margin-bottom:22px;font-weight:400;letter-spacing:-.02em;}
+  .hero .brandname{font-size:clamp(.82rem,1.3vw,1.02rem);font-weight:600;letter-spacing:.42em;text-transform:uppercase;margin-bottom:22px;color:#fff;padding-left:.42em;animation:rise 1000ms var(--ease-out) 250ms backwards;}
+  .hero h1{text-shadow:0 2px 36px rgba(4,14,28,.45);font-size:clamp(2.7rem,6.2vw,5.2rem);color:#fff;max-width:20ch;margin-bottom:22px;font-weight:600;letter-spacing:-.005em;}
   .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .12em;margin:0 -.04em -.12em;}
   .hero h1 .w > span{display:inline-block;animation:wordUp 1100ms var(--ease-out) backwards;animation-delay:calc(380ms + var(--i)*90ms);}
   @keyframes wordUp{from{transform:translateY(105%);}}
   @keyframes rise{from{opacity:0;transform:translateY(24px);}}
-  .hero .sub{font-size:clamp(1.02rem,1.5vw,1.22rem);color:#dbe7f3;max-width:54ch;margin-bottom:28px;font-weight:300;animation:rise 1000ms var(--ease-out) 900ms backwards;}
+  .hero .sub{font-size:clamp(1.02rem,1.5vw,1.22rem);color:#f3f8fc;max-width:54ch;margin-bottom:28px;font-weight:450;text-shadow:0 1px 18px rgba(4,14,28,.5);animation:rise 1000ms var(--ease-out) 900ms backwards;}
   .hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:rise 1000ms var(--ease-out) 1050ms backwards;}
   .hero-btns .btn svg{width:20px;height:20px;}
   .hero-dots{display:flex;gap:10px;margin-top:32px;animation:rise 1000ms var(--ease-out) 1200ms backwards;}
@@ -190,7 +191,7 @@
   .cs:last-child{border-right:none;}
   .cs .ic{width:48px;height:48px;border-radius:50%;border:1px solid rgba(220,187,106,.6);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold-soft);}
   .cs .ic svg{width:21px;height:21px;}
-  .cs small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#a9bdd3;margin-bottom:2px;}
+  .cs small{display:block;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#c8d7e6;margin-bottom:2px;}
   .cs b{font-weight:500;font-size:1.08rem;color:#fff;display:block;line-height:1.35;}
   @media (hover:hover) and (pointer:fine){a.cs:hover{background:rgba(255,255,255,.07);}}
 
@@ -198,7 +199,7 @@
   .strip{background:var(--gold);color:var(--navy-deep);padding:19px 0;overflow:hidden;position:relative;z-index:3;}
   .strip-track{display:flex;width:max-content;animation:scroll 40s linear infinite;}
   .strip:hover .strip-track{animation-play-state:paused;}
-  .strip-group{display:flex;flex-shrink:0;align-items:center;gap:48px;padding-right:48px;white-space:nowrap;font-family:var(--display);font-weight:500;font-size:1.3rem;letter-spacing:.02em;}
+  .strip-group{display:flex;flex-shrink:0;align-items:center;gap:48px;padding-right:48px;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:.02em;}
   .strip-group span{display:inline-flex;align-items:center;gap:48px;}
   .strip-group span::after{content:"";width:9px;height:9px;transform:rotate(45deg);background:var(--navy-deep);flex-shrink:0;}
   @keyframes scroll{to{transform:translateX(-50%);}}
@@ -206,7 +207,7 @@
   /* ABOUT */
   .about-top{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:end;margin-bottom:90px;}
   .about-top h2{font-size:clamp(2.4rem,5.4vw,4.6rem);}
-  .about-top p{color:var(--muted);margin-bottom:16px;}
+  .about-top p{color:var(--muted);margin-bottom:16px;font-weight:500;font-size:1.15rem;}
   .about-photos{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:28px;align-items:start;}
   .about-photos .ph{aspect-ratio:3/4.3;}
   .about-photos .ph:nth-child(2){margin-top:60px;}
@@ -214,7 +215,7 @@
   .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:100px;border-top:1px solid var(--line);}
   .stat{padding:34px 28px 0 0;}
   .stat + .stat{padding-left:28px;border-left:1px solid var(--line);}
-  .stat strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,6.4vw,5.6rem);line-height:1;color:var(--navy);letter-spacing:-.02em;}
+  .stat strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(3.2rem,6.4vw,5.6rem);line-height:1;color:var(--navy);letter-spacing:-.02em;}
   .stat span{display:block;margin-top:10px;color:var(--muted);font-size:.98rem;max-width:22ch;}
 
   /* PROGRAMAS */
@@ -232,9 +233,9 @@
   .card{flex:0 0 clamp(270px,26vw,340px);scroll-snap-align:start;position:relative;aspect-ratio:3/4.7;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:30px 28px;isolation:isolate;border-radius:var(--arch);overflow:hidden;background:var(--navy);}
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1400ms var(--ease-out);}
   .card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,27,48,0) 40%,rgba(10,27,48,.9) 100%);}
-  .card h3{font-family:var(--display);font-weight:500;font-size:1.6rem;color:#fff;margin-bottom:8px;line-height:1.12;}
-  .card p{font-size:.95rem;color:#dbe7f3;line-height:1.5;}
-  .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;color:var(--gold-soft);}
+  .card h3{font-family:var(--display);font-weight:600;font-size:1.6rem;color:#fff;margin-bottom:8px;line-height:1.12;}
+  .card p{font-size:.95rem;color:#f0f5fa;line-height:1.5;}
+  .card .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold-soft);}
   .card .go svg{width:16px;height:16px;transition:transform 300ms var(--ease-out);}
   @media (hover:hover) and (pointer:fine){.card:hover img{transform:scale(1.07);} .card:hover .go svg{transform:translateX(5px);}}
 
@@ -246,20 +247,20 @@
   .unis-grid h2{font-size:clamp(2.3rem,4.8vw,4rem);margin-bottom:26px;}
   .unis-grid .lead + .lead{margin-top:16px;}
   .becas{display:flex;gap:50px;margin-top:46px;padding-top:34px;border-top:1px solid var(--line-dark);}
-  .beca strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(4rem,7.6vw,6.6rem);line-height:.95;color:var(--gold-soft);letter-spacing:-.03em;}
+  .beca strong{display:block;font-family:var(--display);font-weight:600;font-size:clamp(4rem,7.6vw,6.6rem);line-height:.95;color:var(--gold-soft);letter-spacing:-.03em;}
   .beca span{display:block;margin-top:12px;color:#fff;font-size:1rem;max-width:18ch;line-height:1.4;}
-  .fine{font-size:.8rem;color:#a9bdd3!important;margin-top:20px;}
-  .uni-list h3{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px;font-weight:500;}
+  .fine{font-size:.8rem;color:#c8d7e6!important;margin-top:20px;}
+  .uni-list h3{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:10px;font-weight:600;}
   .uni{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:19px 0;border-bottom:1px solid var(--line-dark);transition:padding 400ms var(--ease-out);}
-  .uni b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:#fff;letter-spacing:-.005em;}
-  .uni small{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#a9bdd3;white-space:nowrap;}
+  .uni b{font-family:var(--display);font-weight:600;font-size:1.5rem;color:#fff;letter-spacing:-.005em;}
+  .uni small{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:#c8d7e6;white-space:nowrap;}
   @media (hover:hover) and (pointer:fine){.uni:hover{padding-left:14px;}}
   .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:80px;}
   .chip{padding:13px 24px;border-radius:60px;border:1px solid var(--line-dark);font-size:.95rem;color:#e6eef7;}
-  .chips-title{margin-top:80px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;}
+  .chips-title{margin-top:80px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
   .chips-title + .chips{margin-top:20px;}
   .fair{margin-top:80px;border:1px solid var(--line-dark);border-radius:36px;padding:48px 52px;display:grid;grid-template-columns:1.4fr auto;gap:36px;align-items:center;background:linear-gradient(120deg,rgba(13,98,163,.28),rgba(13,98,163,.05));}
-  .fair h3{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:500;margin-bottom:12px;}
+  .fair h3{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:600;margin-bottom:12px;}
   .fair p{max-width:60ch;}
 
   /* DESTINOS */
@@ -270,12 +271,12 @@
   .dtop:nth-child(2){margin-top:56px;}
   .dtop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1400ms var(--ease-out);}
   .dtop::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,27,48,0) 42%,rgba(10,27,48,.92) 100%);}
-  .dtop h3{font-family:var(--display);font-weight:500;font-size:2.4rem;color:#fff;}
-  .dtop p{font-size:.95rem;color:#dbe7f3;line-height:1.5;max-width:30ch;}
-  .tag{align-self:flex-start;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:40px;font-weight:500;}
+  .dtop h3{font-family:var(--display);font-weight:600;font-size:2.4rem;color:#fff;}
+  .dtop p{font-size:.95rem;color:#f0f5fa;line-height:1.5;max-width:30ch;}
+  .tag{align-self:flex-start;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:7px 14px;border-radius:40px;font-weight:600;}
   @media (hover:hover) and (pointer:fine){.dtop:hover img{transform:scale(1.07);}}
   .more{display:flex;align-items:center;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:90px;padding-top:50px;border-top:1px solid var(--line);}
-  .more > span{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted);}
+  .more > span{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);}
   .dot{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:var(--display);font-size:1.15rem;}
   .dot .ph{width:88px;height:88px;border-radius:50%;}
 
@@ -291,7 +292,7 @@
   .service-item .ic svg{width:21px;height:21px;}
   @media (hover:hover) and (pointer:fine){.service-item:hover{transform:translateX(7px);} .service-item:hover .ic{background:var(--gold);color:var(--navy-deep);}}
   .why{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:100px;padding-top:56px;border-top:1px solid var(--line);}
-  .why h3{font-family:var(--display);font-size:1.7rem;font-weight:500;margin-bottom:12px;}
+  .why h3{font-family:var(--display);font-size:1.7rem;font-weight:600;margin-bottom:12px;}
   .why p{color:var(--muted);font-size:1rem;}
 
   /* CAMPEONES */
@@ -299,11 +300,11 @@
   .champs::before{content:"";position:absolute;left:-260px;bottom:-260px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(13,98,163,.45),transparent 68%);}
   .champs .container{position:relative;}
   .champs-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;}
-  .win{display:inline-flex;align-items:center;gap:12px;margin-bottom:28px;padding:9px 22px 9px 10px;border:1px solid rgba(220,187,106,.55);border-radius:60px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#fff;}
+  .win{display:inline-flex;align-items:center;gap:12px;margin-bottom:28px;padding:9px 22px 9px 10px;border:1px solid rgba(220,187,106,.55);border-radius:60px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#fff;}
   .win span.i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--navy-deep);display:flex;align-items:center;justify-content:center;}
   .win svg{width:18px;height:18px;}
   .champs h2{font-size:clamp(2.2rem,4.4vw,3.7rem);margin-bottom:30px;}
-  .champs .big{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.4;color:#fff;margin-bottom:20px;font-weight:400;}
+  .champs .big{font-family:var(--display);font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.4;color:#fff;margin-bottom:20px;font-weight:600;}
   .champs p + p{margin-top:14px;}
   .champs-photos{position:relative;aspect-ratio:1/1.05;}
   .champs-photos .ph{position:absolute;box-shadow:0 30px 60px -24px rgba(0,0,0,.7);}
@@ -329,10 +330,12 @@
   .team-head .lead{margin:0 auto;}
   .team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:56px 34px;}
   .member{width:196px;text-align:center;}
-  .member .ph{width:100%;aspect-ratio:3/4;border-radius:var(--arch);margin-bottom:22px;box-shadow:0 22px 40px -22px rgba(19,39,64,.5);}
-  .member .ph img{object-position:50% 20%;}
-  .member h3{font-family:var(--display);font-size:1.3rem;font-weight:500;margin-bottom:4px;}
-  .member .role{color:var(--blue);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;}
+  .member .ph{width:100%;aspect-ratio:1;border-radius:50%;border:4px solid var(--gold);background:#fff;margin-bottom:22px;box-shadow:0 22px 40px -22px rgba(19,39,64,.5);}
+  .member .ph img{object-position:50% 20%;transform:scale(1.04);}
+  .member .ph img[src*="carlos"]{transform:scale(1.14);object-position:50% 40%;}
+  .member .ph img[src*="azucena"],.member .ph img[src*="melany"]{transform:scale(1.08);object-position:50% 30%;}
+  .member h3{font-family:var(--display);font-size:1.3rem;font-weight:600;margin-bottom:4px;}
+  .member .role{color:var(--blue);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;}
 
   /* CONTACTO */
   .contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:90px;align-items:start;}
@@ -342,7 +345,7 @@
   .cl .ic{width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .cl .ic svg{width:24px;height:24px;}
   .cl small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
-  .cl b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--navy);line-height:1.3;overflow-wrap:anywhere;}
+  .cl b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.75rem);color:var(--navy);line-height:1.3;overflow-wrap:anywhere;}
   .cl.addr b{font-family:var(--sans);font-size:1.02rem;font-weight:400;color:var(--ink);}
   @media (hover:hover) and (pointer:fine){a.cl:hover{padding-left:16px;}}
   .social-row{display:flex;gap:12px;margin-top:30px;}
@@ -351,7 +354,7 @@
   .social-row a:active{transform:scale(.94);}
   @media (hover:hover) and (pointer:fine){.social-row a:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-3px);}}
   .form-wrap{background:var(--mist);border-radius:var(--arch);border-bottom-left-radius:40px;border-bottom-right-radius:40px;padding:90px 44px 54px;position:relative;}
-  .form-wrap h3{font-family:var(--display);font-size:1.8rem;font-weight:500;text-align:center;margin-bottom:6px;}
+  .form-wrap h3{font-family:var(--display);font-size:1.8rem;font-weight:600;text-align:center;margin-bottom:6px;}
   .form-wrap .sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:22px;}
   .form-note{font-size:.84rem;color:var(--muted);margin-top:16px;text-align:center;}
 
@@ -360,9 +363,9 @@
   .footer-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:70px;}
   .footer-brand .badge{width:110px;height:110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
   .footer-brand .badge img{width:76px;}
-  .footer-brand .wordmark{font-family:var(--display);font-size:clamp(2.2rem,6vw,4.6rem);color:#fff;font-weight:400;letter-spacing:-.01em;line-height:1.05;}
+  .footer-brand .wordmark{font-family:var(--display);font-size:clamp(2.2rem,6vw,4.6rem);color:#fff;font-weight:600;letter-spacing:-.01em;line-height:1.05;}
   .footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding-top:50px;border-top:1px solid var(--line-dark);margin-bottom:46px;}
-  footer h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px;font-weight:500;}
+  footer h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px;font-weight:600;}
   footer li{margin-bottom:10px;font-size:.98rem;}
   footer a{transition:color 200ms ease;}
   footer a:hover{color:var(--gold-soft);}
@@ -370,7 +373,7 @@
   .footer-social a{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;transition:transform 200ms var(--ease-out),background-color 200ms ease;}
   .footer-social img{width:21px;height:21px;object-fit:contain;}
   .footer-social a:active{transform:scale(.94);}
-  .footer-bottom{border-top:1px solid var(--line-dark);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:#a9bdd3;}
+  .footer-bottom{border-top:1px solid var(--line-dark);padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem;color:#c8d7e6;}
 
   /* WHATSAPP FLOTANTE */
   .wa{position:fixed;right:22px;bottom:22px;z-index:1200;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;background:#fff;color:var(--navy-deep);border-radius:60px;box-shadow:0 14px 34px -8px rgba(0,0,0,.4);font-weight:500;font-size:.9rem;letter-spacing:.04em;transition:transform 160ms var(--ease-out),box-shadow 300ms ease;animation:rise 900ms var(--ease-out) 2s backwards;}
@@ -445,7 +448,8 @@
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
     .strip-track,.ribbon-track,.orbit .spin{animation:none;}
-    .js .reveal,.js .reveal-clip{opacity:1;transform:none;clip-path:none;}
+    .js .reveal{opacity:1;transform:none;}
+    .js .reveal-clip > img{clip-path:none;transform:none;}
     .hero-slides img.on{transform:scale(1.02);}
   }
 </style>
@@ -537,9 +541,9 @@
       </div>
     </div>
     <div class="about-photos">
-      <div class="ph arch reveal-clip"><img src="images/fotos/lasalle-tipico.jpg" alt="Estudiantes YIC con trajes típicos ecuatorianos en una presentación cultural" loading="lazy" decoding="async" style="object-position:48% 50%"></div>
-      <div class="ph arch reveal-clip" style="--d:140ms"><img src="images/experiencia-1.jpeg" alt="Delegación de estudiantes YIC con artesanías y dulces típicos de Ecuador" loading="lazy" decoding="async" style="object-position:50% 50%"></div>
-      <div class="ph arch reveal-clip" style="--d:280ms"><img src="images/fotos/clase-lasalle-1.jpg" alt="Estudiantes YIC en clase durante su programa en el exterior" loading="lazy" decoding="async" width="900" height="1600"></div>
+      <div class="ph arch reveal-clip"><img src="images/fotos/lasalle-tipico.jpg" alt="Estudiantes YIC con trajes típicos ecuatorianos en una presentación cultural" loading="eager" fetchpriority="low" decoding="async" style="object-position:48% 50%"></div>
+      <div class="ph arch reveal-clip" style="--d:140ms"><img src="images/experiencia-1.jpeg" alt="Delegación de estudiantes YIC con artesanías y dulces típicos de Ecuador" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 50%"></div>
+      <div class="ph arch reveal-clip" style="--d:280ms"><img src="images/fotos/clase-lasalle-1.jpg" alt="Estudiantes YIC en clase durante su programa en el exterior" loading="eager" fetchpriority="low" decoding="async" width="900" height="1600"></div>
     </div>
     <div class="stats">
       <div class="stat reveal"><strong data-count="15" data-suffix="+">15+</strong><span>Años de experiencia</span></div>
@@ -563,11 +567,11 @@
     </div>
   </div>
   <div class="rail" id="rail" tabindex="0" aria-label="Programas">
-    <a class="card" href="#contacto"><img src="images/fotos/clase-lasalle-2.jpg" alt="Estudiantes YIC en un curso de idioma en el exterior" loading="lazy" decoding="async" style="object-position:50% 55%"><h3>Cursos de idioma en destino</h3><p>Aprender en el país donde se habla, con clases y vida cotidiana en el idioma.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="card" href="#contacto"><img src="images/fotos/inglaterra-apch-3.jpg" alt="Grupo de colegio ecuatoriano con la bandera de Ecuador junto al Támesis" loading="lazy" decoding="async" style="object-position:30% 40%"><h3>Grupos de colegio</h3><p>Experiencias académicas y culturales diseñadas para delegaciones escolares.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="card" href="#contacto"><img src="images/fotos/canada-2.jpg" alt="Estudiantes YIC frente a la CN Tower en Toronto" loading="lazy" decoding="async" style="object-position:35% 50%"><h3>Estudio y trabajo</h3><p>Estudiar y ganar experiencia laboral en el exterior.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="card" href="#universidades"><img src="images/fotos/chico-inglaterra.jpg" alt="Estudiante YIC frente a la Radcliffe Camera en Oxford" loading="lazy" decoding="async" style="object-position:50% 30%"><h3>Educación superior en el exterior</h3><p>Carreras universitarias en instituciones de reconocido prestigio.</p><span class="go">Ver universidades <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-    <a class="card" href="#contacto"><img src="images/fotos/aveiro-1.jpg" alt="Joven de YIC con sus maletas llegando a su destino" loading="lazy" decoding="async" style="object-position:50% 40%"><h3>Au Pair</h3><p>Vivir con una familia anfitriona y conocer otra cultura desde adentro.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="card" href="#contacto"><img src="images/fotos/clase-lasalle-2.jpg" alt="Estudiantes YIC en un curso de idioma en el exterior" loading="eager" decoding="async" style="object-position:50% 55%"><h3>Cursos de idioma en destino</h3><p>Aprender en el país donde se habla, con clases y vida cotidiana en el idioma.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="card" href="#contacto"><img src="images/fotos/inglaterra-apch-3.jpg" alt="Grupo de colegio ecuatoriano con la bandera de Ecuador junto al Támesis" loading="eager" decoding="async" style="object-position:30% 40%"><h3>Grupos de colegio</h3><p>Experiencias académicas y culturales diseñadas para delegaciones escolares.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="card" href="#contacto"><img src="images/fotos/canada-2.jpg" alt="Estudiantes YIC frente a la CN Tower en Toronto" loading="eager" decoding="async" style="object-position:35% 50%"><h3>Estudio y trabajo</h3><p>Estudiar y ganar experiencia laboral en el exterior.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="card" href="#universidades"><img src="images/fotos/chico-inglaterra.jpg" alt="Estudiante YIC frente a la Radcliffe Camera en Oxford" loading="eager" decoding="async" style="object-position:50% 30%"><h3>Educación superior en el exterior</h3><p>Carreras universitarias en instituciones de reconocido prestigio.</p><span class="go">Ver universidades <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <a class="card" href="#contacto"><img src="images/fotos/aveiro-1.jpg" alt="Joven de YIC con sus maletas llegando a su destino" loading="eager" decoding="async" style="object-position:50% 40%"><h3>Au Pair</h3><p>Vivir con una familia anfitriona y conocer otra cultura desde adentro.</p><span class="go">Consultar <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
   </div>
 </section>
 
@@ -623,9 +627,9 @@
       <p class="lead reveal" style="--d:80ms">Portugal, Inglaterra y Canadá lideran nuestras propuestas. Si busca otro destino, también lo coordinamos.</p>
     </div>
     <div class="dtop-grid">
-      <article class="dtop reveal-clip"><img src="images/fotos/aveiro-3.jpg" alt="Estudiantes YIC en Aveiro, Portugal" loading="lazy" decoding="async" style="object-position:50% 70%"><span class="tag">Becas de hasta el 80%</span><h3>Portugal</h3><p>Universidad de Aveiro y Coimbra, entre otras opciones de educación superior.</p></article>
-      <article class="dtop reveal-clip" style="--d:140ms"><img src="images/fotos/london-lasalle.jpg" alt="Estudiantes YIC frente al Big Ben en Londres" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="tag">Becas de hasta el 40%</span><h3>Inglaterra</h3><p>University of Greenwich y experiencias académicas en Londres.</p></article>
-      <article class="dtop reveal-clip" style="--d:280ms"><img src="images/apch/toronto-casa-loma.jpg" alt="Estudiantes YIC en Casa Loma, Toronto" loading="lazy" decoding="async"><span class="tag">Colleges y universidades</span><h3>Canadá</h3><p>Ottawa, Séneca y Centennial College.</p></article>
+      <article class="dtop reveal-clip"><img src="images/fotos/aveiro-3.jpg" alt="Estudiantes YIC en Aveiro, Portugal" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 70%"><span class="tag">Becas de hasta el 80%</span><h3>Portugal</h3><p>Universidad de Aveiro y Coimbra, entre otras opciones de educación superior.</p></article>
+      <article class="dtop reveal-clip" style="--d:140ms"><img src="images/fotos/london-lasalle.jpg" alt="Estudiantes YIC frente al Big Ben en Londres" loading="eager" fetchpriority="low" decoding="async" style="object-position:50% 40%"><span class="tag">Becas de hasta el 40%</span><h3>Inglaterra</h3><p>University of Greenwich y experiencias académicas en Londres.</p></article>
+      <article class="dtop reveal-clip" style="--d:280ms"><img src="images/apch/toronto-casa-loma.jpg" alt="Estudiantes YIC en Casa Loma, Toronto" loading="eager" fetchpriority="low" decoding="async"><span class="tag">Colleges y universidades</span><h3>Canadá</h3><p>Ottawa, Séneca y Centennial College.</p></article>
     </div>
     <div class="more">
       <span class="reveal">También coordinamos</span>
@@ -644,7 +648,7 @@
       <div class="services-side">
         <h2 class="reveal">Le acompañamos en <em>todo</em></h2>
         <p class="lead reveal" style="--d:80ms">Nos encargamos de los trámites para que usted se concentre en lo importante: su experiencia. Visas, seguros, pasajes y más, con un solo equipo.</p>
-        <div class="ph arch reveal-clip" style="--d:160ms"><img src="images/fotos/profes-lasalle.jpg" alt="Asesoras de YIC acompañando a estudiantes en el exterior" loading="lazy" decoding="async" width="900" height="1600"></div>
+        <div class="ph arch reveal-clip" style="--d:160ms"><img src="images/fotos/profes-lasalle.jpg" alt="Asesoras de YIC acompañando a estudiantes en el exterior" loading="eager" fetchpriority="low" decoding="async" width="900" height="1600"></div>
       </div>
       <ul class="services-list">
         <li class="service-item reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="2" stroke="currentColor" stroke-width="1.6"/><path d="M6 16c.5-1.8 2-2.5 3-2.5s2.5.7 3 2.5M15 8h4M15 12h4M15 16h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Trámites de visa</li>
@@ -681,9 +685,9 @@
         <p class="reveal" style="--d:250ms">¡Les deseamos muchos más éxitos y que este sea solo el comienzo de grandes oportunidades internacionales!</p>
       </div>
       <div class="champs-photos">
-        <div class="ph cp1 reveal-clip"><img src="images/apch/apch-big-ben.jpg" alt="Estudiantes de APCh con su bandera frente al Big Ben" loading="lazy" decoding="async" width="1200" height="1600"></div>
-        <div class="ph cp2 reveal-clip" style="--d:160ms"><img src="images/apch/apch-finales.jpg" alt="Estudiantes de APCh con la bandera de Ecuador en la gran final" loading="lazy" decoding="async" width="1200" height="1600" style="object-position:50% 55%"></div>
-        <div class="ph cp3 reveal-clip" style="--d:300ms"><img src="images/apch/apch-delegacion.jpg" alt="Delegación de la Unidad Educativa Ángel Polibio Chaves con su uniforme en Inglaterra" loading="lazy" decoding="async" width="1600" height="1200"></div>
+        <div class="ph cp1 reveal-clip"><img src="images/apch/apch-big-ben.jpg" alt="Estudiantes de APCh con su bandera frente al Big Ben" loading="eager" fetchpriority="low" decoding="async" width="1200" height="1600"></div>
+        <div class="ph cp2 reveal-clip" style="--d:160ms"><img src="images/apch/apch-finales.jpg" alt="Estudiantes de APCh con la bandera de Ecuador en la gran final" loading="eager" fetchpriority="low" decoding="async" width="1200" height="1600" style="object-position:50% 55%"></div>
+        <div class="ph cp3 reveal-clip" style="--d:300ms"><img src="images/apch/apch-delegacion.jpg" alt="Delegación de la Unidad Educativa Ángel Polibio Chaves con su uniforme en Inglaterra" loading="eager" fetchpriority="low" decoding="async" width="1600" height="1200"></div>
       </div>
     </div>
   </div>
@@ -696,27 +700,27 @@
   </div>
   <div class="ribbon" aria-label="Galería de estudiantes">
     <div class="ribbon-track">
-      <div class="ph"><img src="images/fotos/aveiro-2.jpg" alt="Estudiante YIC en Aveiro, Portugal" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-      <div class="ph"><img src="images/fotos/dubai-3.jpg" alt="Estudiante YIC en una noche de experiencia cultural en Dubái" loading="lazy" decoding="async"></div>
-      <div class="ph"><img src="images/fotos/canada-1.jpg" alt="Estudiantes YIC en Toronto, Canadá" loading="lazy" decoding="async"></div>
-      <div class="ph"><img src="images/experiencia-3.jpeg" alt="Estudiante YIC en la plataforma 9 y 3/4 de King's Cross, Londres" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-      <div class="ph"><img src="images/fotos/london-lasalle.jpg" alt="Estudiantes YIC frente al Big Ben en Londres" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
-      <div class="ph"><img src="images/apch/paris-1.jpg" alt="Estudiantes YIC en París con la Torre Eiffel" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
-      <div class="ph"><img src="images/fotos/trafalgar-apch.jpg" alt="Estudiantes YIC sentados en Trafalgar Square, Londres" loading="lazy" decoding="async"></div>
-      <div class="ph"><img src="images/experiencia-4.jpeg" alt="Estudiantes YIC con una bandera junto al Tower Bridge" loading="lazy" decoding="async"></div>
-      <div class="ph"><img src="images/apch/grecia.jpg" alt="Estudiantes YIC frente al Partenón en Atenas, Grecia" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-      <div class="ph"><img src="images/fotos/dubai-1.jpg" alt="Grupo de estudiantes YIC en el desierto de Dubái" loading="lazy" decoding="async"></div>
+      <div class="ph"><img src="images/fotos/aveiro-2.jpg" alt="Estudiante YIC en Aveiro, Portugal" loading="eager" decoding="async" style="object-position:50% 30%"></div>
+      <div class="ph"><img src="images/fotos/dubai-3.jpg" alt="Estudiante YIC en una noche de experiencia cultural en Dubái" loading="eager" decoding="async"></div>
+      <div class="ph"><img src="images/fotos/canada-1.jpg" alt="Estudiantes YIC en Toronto, Canadá" loading="eager" decoding="async"></div>
+      <div class="ph"><img src="images/experiencia-3.jpeg" alt="Estudiante YIC en la plataforma 9 y 3/4 de King's Cross, Londres" loading="eager" decoding="async" style="object-position:50% 30%"></div>
+      <div class="ph"><img src="images/fotos/london-lasalle.jpg" alt="Estudiantes YIC frente al Big Ben en Londres" loading="eager" decoding="async" style="object-position:50% 40%"></div>
+      <div class="ph"><img src="images/apch/paris-1.jpg" alt="Estudiantes YIC en París con la Torre Eiffel" loading="eager" decoding="async" style="object-position:50% 40%"></div>
+      <div class="ph"><img src="images/fotos/trafalgar-apch.jpg" alt="Estudiantes YIC sentados en Trafalgar Square, Londres" loading="eager" decoding="async"></div>
+      <div class="ph"><img src="images/experiencia-4.jpeg" alt="Estudiantes YIC con una bandera junto al Tower Bridge" loading="eager" decoding="async"></div>
+      <div class="ph"><img src="images/apch/grecia.jpg" alt="Estudiantes YIC frente al Partenón en Atenas, Grecia" loading="eager" decoding="async" style="object-position:50% 30%"></div>
+      <div class="ph"><img src="images/fotos/dubai-1.jpg" alt="Grupo de estudiantes YIC en el desierto de Dubái" loading="eager" decoding="async"></div>
       <!-- duplicado para bucle continuo -->
-      <div class="ph" aria-hidden="true"><img src="images/fotos/aveiro-2.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-      <div class="ph" aria-hidden="true"><img src="images/fotos/dubai-3.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="ph" aria-hidden="true"><img src="images/fotos/canada-1.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="ph" aria-hidden="true"><img src="images/experiencia-3.jpeg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-      <div class="ph" aria-hidden="true"><img src="images/fotos/london-lasalle.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
-      <div class="ph" aria-hidden="true"><img src="images/apch/paris-1.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
-      <div class="ph" aria-hidden="true"><img src="images/fotos/trafalgar-apch.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="ph" aria-hidden="true"><img src="images/experiencia-4.jpeg" alt="" loading="lazy" decoding="async"></div>
-      <div class="ph" aria-hidden="true"><img src="images/apch/grecia.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
-      <div class="ph" aria-hidden="true"><img src="images/fotos/dubai-1.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="ph" aria-hidden="true"><img src="images/fotos/aveiro-2.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 30%"></div>
+      <div class="ph" aria-hidden="true"><img src="images/fotos/dubai-3.jpg" alt="" loading="eager" decoding="async"></div>
+      <div class="ph" aria-hidden="true"><img src="images/fotos/canada-1.jpg" alt="" loading="eager" decoding="async"></div>
+      <div class="ph" aria-hidden="true"><img src="images/experiencia-3.jpeg" alt="" loading="eager" decoding="async" style="object-position:50% 30%"></div>
+      <div class="ph" aria-hidden="true"><img src="images/fotos/london-lasalle.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 40%"></div>
+      <div class="ph" aria-hidden="true"><img src="images/apch/paris-1.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 40%"></div>
+      <div class="ph" aria-hidden="true"><img src="images/fotos/trafalgar-apch.jpg" alt="" loading="eager" decoding="async"></div>
+      <div class="ph" aria-hidden="true"><img src="images/experiencia-4.jpeg" alt="" loading="eager" decoding="async"></div>
+      <div class="ph" aria-hidden="true"><img src="images/apch/grecia.jpg" alt="" loading="eager" decoding="async" style="object-position:50% 30%"></div>
+      <div class="ph" aria-hidden="true"><img src="images/fotos/dubai-1.jpg" alt="" loading="eager" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -732,7 +736,7 @@
       <div class="member reveal" style="--d:80ms"><div class="ph"><img src="images/equipo-azucena.png" alt="Azucena Flores, Business Manager de Your International Choice" loading="lazy" decoding="async"></div><h3>Azucena Flores</h3><span class="role">Business Manager</span></div>
       <div class="member reveal" style="--d:160ms"><div class="ph"><img src="images/equipo-melany.png" alt="Melany Vasco, Educational Advisor de Your International Choice" loading="lazy" decoding="async"></div><h3>Melany Vasco</h3><span class="role">Educational Advisor</span></div>
       <div class="member reveal" style="--d:240ms"><div class="ph"><img src="images/equipo-emilio.webp" alt="Emilio Simba, Educational Advisor de Your International Choice" loading="lazy" decoding="async" style="object-position:50% 38%"></div><h3>Emilio Simba</h3><span class="role">Educational Advisor</span></div>
-      <div class="member reveal" style="--d:320ms"><div class="ph"><img src="images/equipo-margarita.png" alt="Margarita Jácome, Management Assistant de Your International Choice" loading="lazy" decoding="async" style="object-position:50% 16%"></div><h3>Margarita Jácome</h3><span class="role">Management Assistant</span></div>
+      <div class="member reveal" style="--d:320ms"><div class="ph"><img src="images/equipo-margarita.png" alt="Margarita Jácome, Management Assistant de Your International Choice" loading="lazy" decoding="async" style="object-position:50% 12%"></div><h3>Margarita Jácome</h3><span class="role">Management Assistant</span></div>
     </div>
   </div>
 </section>
@@ -855,14 +859,23 @@
   });
 
   // Revelado al hacer scroll
-  var items = document.querySelectorAll('.reveal, .reveal-clip');
-  if(reduce || !('IntersectionObserver' in window)){
-    items.forEach(function(el){ el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, {threshold:.12, rootMargin:'0px 0px -6% 0px'});
-    items.forEach(function(el){ io.observe(el); });
+  var pending = Array.prototype.slice.call(document.querySelectorAll(".reveal, .reveal-clip")), ticking = false;
+  function check(){
+    ticking = false;
+    var vh = window.innerHeight;
+    pending = pending.filter(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < vh * 0.92){ el.classList.add("in"); return false; }
+      return true;
+    });
+  }
+  function queue(){ if(!ticking){ ticking = true; setTimeout(check, 40); } }
+  if(reduce){ pending.forEach(function(el){ el.classList.add("in"); }); pending = []; }
+  else {
+    window.addEventListener("scroll", queue, {passive:true});
+    window.addEventListener("resize", queue);
+    window.addEventListener("load", queue);
+    check();
   }
 
   // Contadores
