@@ -848,38 +848,60 @@
   menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') setMenu(false); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
 
-  // Hero: el avion cruza una vez la pantalla y pasa por detras del logo
+  // Hero: el avion entra volando, dibuja un corazon alrededor del logo y se va
   (function(){
     var hero = document.querySelector(".hero"), logo = document.querySelector(".orbit");
     if(reduce || !hero || !logo || !hero.animate) return;
     function fly(){
       var hr = hero.getBoundingClientRect(), lr = logo.getBoundingClientRect();
       var W = hr.width, H = hr.height, cx = lr.left - hr.left + lr.width / 2, cy = lr.top - hr.top + lr.height / 2;
+      var sc = Math.min(9.2, lr.width * 0.05);               // tamano del corazon segun el logo
       var ns = "http://www.w3.org/2000/svg";
       function el(n, attrs){ var e = document.createElementNS(ns, n); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
-      var d = "M " + (-90) + " " + (cy + 230) + " C " + (cx * 0.45) + " " + (cy + 270) + " " + (cx - 300) + " " + (cy + 40) + " " + cx + " " + cy +
-              " S " + (cx + (W - cx) * 0.55) + " " + (cy - 220) + " " + (W + 90) + " " + (cy - 170);
+      function bez(p0, p1, p2, p3, n, out){ for(var i = 1; i <= n; i++){ var t = i / n, u = 1 - t;
+        out.push([u*u*u*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t*t*t*p3[0], u*u*u*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t*t*t*p3[1]]); } }
+      // corazon centrado en el logo: la punta queda abajo
+      function hp(t){ var f = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+        return [cx + 16 * Math.pow(Math.sin(t), 3) * sc, cy - f * sc - 2.5 * sc]; }
+      var tip = hp(Math.PI), pts = [[-100, tip[1] + 150]];
+      bez([-100, tip[1] + 150], [cx * 0.35, tip[1] + 150], [cx - 120, tip[1] + 70], tip, 36, pts);
+      for(var i = 1; i <= 150; i++){ pts.push(hp(Math.PI - (2 * Math.PI) * i / 150)); }   // derecha, arriba, hendidura, izquierda, punta
+      bez(tip, [tip[0] + 70, tip[1] + 70], [cx + (W - cx) * 0.45, tip[1] + 110], [W + 110, cy - 90], 44, pts);
+      var d = "M " + pts.map(function(p){ return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L ");
       var svg = el("svg", {"class":"flyby", viewBox:"0 0 " + W + " " + H, "aria-hidden":"true"});
       var mask = el("mask", {id:"flymask", maskUnits:"userSpaceOnUse", x:-120, y:-120, width:W + 240, height:H + 240});
-      var reveal = el("path", {d:d, fill:"none", stroke:"#fff", "stroke-width":28, "stroke-linecap":"round", pathLength:1, "stroke-dasharray":1, "stroke-dashoffset":1});
+      var reveal = el("path", {d:d, fill:"none", stroke:"#fff", "stroke-width":28, "stroke-linecap":"round", "stroke-linejoin":"round", pathLength:1, "stroke-dasharray":1, "stroke-dashoffset":1});
       mask.appendChild(reveal); svg.appendChild(mask);
-      var trail = el("path", {d:d, fill:"none", stroke:"#dcbb6a", "stroke-width":2.5, "stroke-linecap":"round", "stroke-dasharray":"2 11", mask:"url(#flymask)"});
+      var trail = el("path", {d:d, fill:"none", stroke:"#dcbb6a", "stroke-width":2.5, "stroke-linecap":"round", "stroke-linejoin":"round", "stroke-dasharray":"2 11", mask:"url(#flymask)"});
       svg.appendChild(trail);
       var plane = el("g", {});
-      plane.appendChild(el("path", {d:"M23.5 12.2c0-.9-.7-1.6-1.6-1.6H15L9.4 2.4H7l2.6 8.2H4.5L2.8 8.6H1l1.1 3.4L1 15.4h1.8l1.7-2h5.1L7 21.6h2.4l5.6-8H22c.9 0 1.5-.7 1.5-1.4z", fill:"#dcbb6a", transform:"translate(-19.5 -19.5) scale(1.6) rotate(90 12 12)"}));
+      // el icono apunta hacia la derecha: la rotacion sigue la direccion del vuelo
+      plane.appendChild(el("path", {d:"M23.5 12.2c0-.9-.7-1.6-1.6-1.6H15L9.4 2.4H7l2.6 8.2H4.5L2.8 8.6H1l1.1 3.4L1 15.4h1.8l1.7-2h5.1L7 21.6h2.4l5.6-8H22c.9 0 1.5-.7 1.5-1.4z", fill:"#dcbb6a", transform:"translate(-19.2 -19.2) scale(1.6)"}));
       svg.appendChild(plane);
       hero.insertBefore(svg, hero.firstChild.nextSibling);
-      var len = trail.getTotalLength(), N = 90, frames = [], i;
+      // fracciones del recorrido: entrada, corazon, salida (para ir mas despacio al dibujar el corazon)
+      var L = [0], k;
+      for(k = 1; k < pts.length; k++){ L.push(L[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); }
+      var tot = L[L.length - 1], f1 = L[36] / tot, f2 = L[186] / tot;
+      function sm(lo, hi, x){ x = Math.max(0, Math.min(1, (x - lo) / (hi - lo))); return x * x * (3 - 2 * x); }
+      function speed(p){ var w = sm(f1 - 0.05, f1 + 0.03, p) * (1 - sm(f2 - 0.03, f2 + 0.05, p)); return 1 - 0.58 * w; }
+      var len = trail.getTotalLength(), N = 300, T = [0], i;
+      for(i = 1; i <= N; i++){ T.push(T[i - 1] + (1 / N) / speed(i / N)); }
+      var frames = [], dash = [], prev = null;
       for(i = 0; i <= N; i++){
-        var p = i / N, a = trail.getPointAtLength(p * len), b = trail.getPointAtLength(Math.min(len, p * len + 2));
+        var p = i / N, off = T[i] / T[N];
+        var a = trail.getPointAtLength(p * len), b = trail.getPointAtLength(Math.min(len, p * len + 6));
         var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-        frames.push({transform:"translate(" + a.x + "px," + a.y + "px) rotate(" + ang + "deg)", offset:p});
+        if(prev !== null){ while(ang - prev > 180) ang -= 360; while(ang - prev < -180) ang += 360; }
+        prev = ang;
+        frames.push({transform:"translate(" + a.x + "px," + a.y + "px) rotate(" + ang + "deg)", offset:off});
+        dash.push({strokeDashoffset:1 - p, offset:off});
       }
-      var opts = {duration:3800, easing:"cubic-bezier(.45,.1,.3,1)", fill:"forwards"};
+      var opts = {duration:6800, easing:"linear", fill:"forwards"};
       plane.animate(frames, opts);
-      var run = reveal.animate([{strokeDashoffset:1},{strokeDashoffset:0}], opts);
+      var run = reveal.animate(dash, opts);
       run.finished.then(function(){
-        var out = svg.animate([{opacity:1},{opacity:0}], {duration:1200, delay:400, fill:"forwards"});
+        var out = svg.animate([{opacity:1},{opacity:0}], {duration:1200, delay:300, fill:"forwards"});
         out.finished.then(function(){ svg.remove(); });
       });
     }
