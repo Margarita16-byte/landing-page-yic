@@ -161,14 +161,11 @@
   .hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1600ms ease,transform 9000ms linear;}
   .hero-slides img.on{opacity:1;transform:scale(1.13);}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,22,40,.84) 0%,rgba(10,30,56,.66) 34%,rgba(10,30,56,.74) 62%,rgba(8,22,40,.97) 100%);}
-  .hero-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:128px 28px 44px;}
+  .flyby{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;}
+  .hero-main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:128px 28px 44px;}
   .orbit{position:relative;width:clamp(140px,14vw,184px);aspect-ratio:1;margin-bottom:16px;animation:fadeScale 1200ms var(--ease-out) 100ms backwards;}
   .orbit .badge{position:absolute;inset:11%;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px -16px rgba(0,0,0,.6);}
   .orbit .badge img{width:72%;height:auto;}
-  .orbit svg.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
-  .orbit .spin{position:absolute;inset:0;animation:spin 22s linear infinite;}
-  .orbit .spin svg{position:absolute;left:50%;top:0;width:30px;height:30px;transform:translate(-50%,-50%) rotate(90deg);color:var(--gold-soft);}
-  @keyframes spin{to{transform:rotate(360deg);}}
   @keyframes fadeScale{from{opacity:0;transform:scale(.9);}}
   .hero .brandname{font-size:clamp(.82rem,1.3vw,1.02rem);font-weight:600;letter-spacing:.42em;text-transform:uppercase;margin-bottom:22px;color:#fff;padding-left:.42em;animation:rise 1000ms var(--ease-out) 250ms backwards;}
   .hero h1{text-shadow:0 2px 36px rgba(4,14,28,.45);font-size:clamp(2.5rem,5.4vw,4.7rem);color:#fff;max-width:21ch;margin-bottom:22px;font-weight:700;letter-spacing:-.012em;}
@@ -185,7 +182,7 @@
   .hero-dots button.on::after{animation:fill 7000ms linear forwards;}
   @keyframes fill{to{transform:scaleX(1);}}
 
-  .contact-strip{border-top:1px solid var(--line-dark);background:rgba(8,22,40,.55);animation:rise 1000ms var(--ease-out) 1300ms backwards;}
+  .contact-strip{position:relative;z-index:1;border-top:1px solid var(--line-dark);background:rgba(8,22,40,.55);animation:rise 1000ms var(--ease-out) 1300ms backwards;}
   .contact-strip .container{display:grid;grid-template-columns:repeat(3,1fr);}
   .cs{display:flex;align-items:center;gap:16px;padding:24px 20px;border-right:1px solid var(--line-dark);transition:background-color 300ms ease;}
   .cs:last-child{border-right:none;}
@@ -466,7 +463,7 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}
-    .strip-track,.ribbon-track,.orbit .spin{animation:none;}
+    .strip-track,.ribbon-track{animation:none;}
     .js .reveal{opacity:1;transform:none;}
     .js .reveal-clip > img{clip-path:none;transform:none;}
     .hero-slides img.on{transform:scale(1.02);}
@@ -521,8 +518,6 @@
   </div>
   <div class="hero-main">
     <div class="orbit">
-      <svg class="ring" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="48.5" stroke="#dcbb6a" stroke-width=".5" stroke-dasharray="1.2 2.4" stroke-linecap="round"/></svg>
-      <div class="spin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 12.2c0-.9-.7-1.6-1.6-1.6H15L9.4 2.4H7l2.6 8.2H4.5L2.8 8.6H1l1.1 3.4L1 15.4h1.8l1.7-2h5.1L7 21.6h2.4l5.6-8H22c.9 0 1.5-.7 1.5-1.4z"/></svg></div>
       <div class="badge"><img src="images/logo-yic.png" alt="Logo de Your International Choice" width="152" height="146"></div>
     </div>
     <p class="brandname">Your International Choice</p>
@@ -852,6 +847,44 @@
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
   menu.addEventListener('click', function(e){ if(e.target.tagName === 'A') setMenu(false); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+
+  // Hero: el avion cruza una vez la pantalla y pasa por detras del logo
+  (function(){
+    var hero = document.querySelector(".hero"), logo = document.querySelector(".orbit");
+    if(reduce || !hero || !logo || !hero.animate) return;
+    function fly(){
+      var hr = hero.getBoundingClientRect(), lr = logo.getBoundingClientRect();
+      var W = hr.width, H = hr.height, cx = lr.left - hr.left + lr.width / 2, cy = lr.top - hr.top + lr.height / 2;
+      var ns = "http://www.w3.org/2000/svg";
+      function el(n, attrs){ var e = document.createElementNS(ns, n); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+      var d = "M " + (-90) + " " + (cy + 230) + " C " + (cx * 0.45) + " " + (cy + 270) + " " + (cx - 300) + " " + (cy + 40) + " " + cx + " " + cy +
+              " S " + (cx + (W - cx) * 0.55) + " " + (cy - 220) + " " + (W + 90) + " " + (cy - 170);
+      var svg = el("svg", {"class":"flyby", viewBox:"0 0 " + W + " " + H, "aria-hidden":"true"});
+      var mask = el("mask", {id:"flymask", maskUnits:"userSpaceOnUse", x:-120, y:-120, width:W + 240, height:H + 240});
+      var reveal = el("path", {d:d, fill:"none", stroke:"#fff", "stroke-width":28, "stroke-linecap":"round", pathLength:1, "stroke-dasharray":1, "stroke-dashoffset":1});
+      mask.appendChild(reveal); svg.appendChild(mask);
+      var trail = el("path", {d:d, fill:"none", stroke:"#dcbb6a", "stroke-width":2.5, "stroke-linecap":"round", "stroke-dasharray":"2 11", mask:"url(#flymask)"});
+      svg.appendChild(trail);
+      var plane = el("g", {});
+      plane.appendChild(el("path", {d:"M23.5 12.2c0-.9-.7-1.6-1.6-1.6H15L9.4 2.4H7l2.6 8.2H4.5L2.8 8.6H1l1.1 3.4L1 15.4h1.8l1.7-2h5.1L7 21.6h2.4l5.6-8H22c.9 0 1.5-.7 1.5-1.4z", fill:"#dcbb6a", transform:"translate(-19.5 -19.5) scale(1.6) rotate(90 12 12)"}));
+      svg.appendChild(plane);
+      hero.insertBefore(svg, hero.firstChild.nextSibling);
+      var len = trail.getTotalLength(), N = 90, frames = [], i;
+      for(i = 0; i <= N; i++){
+        var p = i / N, a = trail.getPointAtLength(p * len), b = trail.getPointAtLength(Math.min(len, p * len + 2));
+        var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        frames.push({transform:"translate(" + a.x + "px," + a.y + "px) rotate(" + ang + "deg)", offset:p});
+      }
+      var opts = {duration:3800, easing:"cubic-bezier(.45,.1,.3,1)", fill:"forwards"};
+      plane.animate(frames, opts);
+      var run = reveal.animate([{strokeDashoffset:1},{strokeDashoffset:0}], opts);
+      run.finished.then(function(){
+        var out = svg.animate([{opacity:1},{opacity:0}], {duration:1200, delay:400, fill:"forwards"});
+        out.finished.then(function(){ svg.remove(); });
+      });
+    }
+    setTimeout(fly, 900);
+  })();
 
   // Hero: fotos que cambian con suavidad
   var slides = document.querySelectorAll('.hero-slides img'), dots = document.querySelectorAll('.hero-dots button'), cur = 0, timer;
