@@ -94,7 +94,6 @@
   .container{max-width:1200px;margin:0 auto;padding:0 24px;}
   .script{font-family:var(--script);font-weight:400;letter-spacing:0;color:#946a0b;font-size:1.18em;line-height:.9;}
   .on-dark .script{color:var(--color-accent-cyan);}
-  .programs .script{color:#fff;}
   .skip{position:absolute;left:-999px;top:8px;background:var(--color-text-main);color:#fff;padding:10px 16px;border-radius:8px;z-index:2000;}
   .skip:focus{left:8px;}
 
@@ -152,7 +151,14 @@
   header.scrolled{background:#fff;box-shadow:0 6px 24px rgba(19,39,64,.09);}
   .nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1200px;margin:0 auto;}
   .logo{display:flex;align-items:center;gap:12px;}
-  .logo img{height:50px;width:auto;}
+  .logo .mark{width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(7,24,44,.18);}
+  .logo img{height:40px;width:auto;}
+  /* sobre el hero azul: texto claro; al hacer scroll vuelve a blanco */
+  header:not(.scrolled) .logo-text,header:not(.scrolled) nav a:not(.nav-cta){color:#fff;}
+  header:not(.scrolled) .logo-text span{color:#bfe3f5;}
+  header:not(.scrolled) nav a:not(.nav-cta)::after{background:#fff;}
+  header:not(.scrolled) .nav-cta{background:#fff;color:var(--color-text-main);}
+  @media (hover:hover) and (pointer:fine){header:not(.scrolled) .nav-cta:hover{background:var(--color-accent-cyan);}}
   .logo-text{font-family:'League Spartan',sans-serif;font-weight:700;font-size:1.3rem;color:var(--color-text-main);line-height:1;letter-spacing:.01em;}
   .logo-text span{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.62rem;letter-spacing:.14em;color:var(--color-secondary-blue);text-transform:uppercase;margin-top:5px;}
   nav ul{display:flex;gap:34px;align-items:center;}
@@ -170,30 +176,35 @@
   .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg);}
 
   /* HERO */
-  .hero{padding:150px 0 90px;overflow:hidden;background:var(--color-background);}
-  .hero::before{content:"";position:absolute;right:-160px;top:-140px;width:640px;height:640px;border-radius:var(--blob-2);background:rgba(42,173,217,.10);}
+  .hero{padding:150px 0 96px;overflow:hidden;background:linear-gradient(165deg,#0f2a4a 0%,#0d4f86 55%,#0d62a3 100%);color:#fff;}
+  .hero h1{color:#fff;}
+  .hero .script{color:#9fdcf3;}
+  .hero::before{content:"";position:absolute;right:-160px;top:-140px;width:640px;height:640px;border-radius:var(--blob-2);background:rgba(255,255,255,.07);}
+  .hero::after{content:"";position:absolute;left:-200px;bottom:-260px;width:560px;height:560px;border-radius:var(--blob-1);background:rgba(42,173,217,.12);}
   .hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;position:relative;z-index:2;}
   .hero h1{font-size:clamp(2.7rem,6.2vw,5.2rem);margin-bottom:26px;}
   .hero h1 .script{display:inline-block;transform:translateY(.04em);}
-  .hero p.lead{font-size:1.1rem;color:var(--muted);max-width:50ch;margin-bottom:34px;}
+  .hero p.lead{font-size:1.1rem;color:#dbe9f5;max-width:52ch;margin-bottom:34px;}
   .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
-  .hero-stats{display:flex;gap:0;margin-top:48px;border-top:1px solid var(--line);padding-top:24px;}
-  .hero-stats div{padding-right:28px;margin-right:28px;border-right:1px solid var(--line);}
+  .hero .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff;}
+  @media (hover:hover) and (pointer:fine){.hero .btn-ghost:hover{background:#fff;color:var(--color-text-main);}}
+  .hero-stats{display:flex;gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,.22);padding-top:24px;}
+  .hero-stats div{padding-right:28px;margin-right:28px;border-right:1px solid rgba(255,255,255,.22);}
   .hero-stats div:last-child{border:none;margin:0;padding:0;}
-  .hero-stats strong{display:block;font-family:'League Spartan',sans-serif;font-weight:700;font-size:2.2rem;line-height:1;color:var(--color-secondary-blue);}
-  .hero-stats span{font-size:.82rem;color:var(--muted);line-height:1.35;display:block;margin-top:6px;max-width:15ch;}
-  .hero-where{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:.85rem;font-weight:500;color:var(--muted);}
-  .hero-where svg{width:16px;height:16px;color:var(--color-button-primary);}
+  .hero-stats strong{display:block;font-family:'League Spartan',sans-serif;font-weight:700;font-size:2.2rem;line-height:1;color:#fff;}
+  .hero-stats span{font-size:.82rem;color:#c3d8ea;line-height:1.35;display:block;margin-top:6px;max-width:16ch;}
+  .hero-where{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:.85rem;font-weight:500;color:#c3d8ea;}
+  .hero-where svg{width:16px;height:16px;color:#e2b84a;}
 
   .hero-media{position:relative;aspect-ratio:15/16;width:100%;max-width:620px;margin-left:auto;}
   .hero-media .ph{position:absolute;box-shadow:0 24px 50px -18px rgba(19,39,64,.45);}
   .hm-ring{position:absolute;left:0;top:12%;width:58%;aspect-ratio:1;border:3px solid var(--color-button-primary);border-radius:var(--blob-3);transform:rotate(-10deg);}
-  .hm-cyan{position:absolute;right:26%;bottom:0;width:24%;aspect-ratio:1;border-radius:var(--blob-1);background:var(--color-accent-cyan);}
+  .hm-cyan{position:absolute;right:26%;bottom:0;width:24%;aspect-ratio:1;border-radius:var(--blob-1);background:rgba(159,220,243,.55);}
   .hm-main{left:6%;top:6%;width:58%;aspect-ratio:4/5;border-radius:var(--blob-1);z-index:2;animation:float 9s ease-in-out infinite alternate;}
   .hm-b{right:0;top:0;width:35%;aspect-ratio:1;border-radius:var(--blob-2);z-index:3;animation:float 7s ease-in-out -2s infinite alternate;}
   .hm-c{right:2%;bottom:4%;width:46%;aspect-ratio:5/6;border-radius:var(--blob-3);z-index:3;animation:float 8s ease-in-out -4s infinite alternate;}
   @keyframes float{from{transform:translateY(0);}to{transform:translateY(-12px);}}
-  .hm-badge{position:absolute;left:0;bottom:7%;z-index:5;background:#fff;border-radius:60px;padding:10px 20px 10px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px -10px rgba(19,39,64,.35);font-size:.8rem;font-weight:500;line-height:1.25;max-width:270px;}
+  .hm-badge{color:var(--color-text-main);position:absolute;left:0;bottom:7%;z-index:5;background:#fff;border-radius:60px;padding:10px 20px 10px 10px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px -10px rgba(19,39,64,.35);font-size:.8rem;font-weight:500;line-height:1.25;max-width:270px;}
   .hm-badge .icon-wrap{width:42px;height:42px;border-radius:50%;background:var(--color-button-primary);color:var(--color-text-main);}
   .hm-badge b{display:block;font-weight:600;}
   .flight{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible;}
@@ -222,13 +233,13 @@
   @keyframes scroll{to{transform:translateX(-50%);}}
 
   /* NOSOTROS */
-  .about{background:var(--tint);}
+  .about{background:var(--color-background);}
   .about-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:72px;align-items:center;}
   .about-imgs{position:relative;aspect-ratio:1/1.02;}
   .about-imgs .ph{position:absolute;box-shadow:0 22px 46px -20px rgba(19,39,64,.4);}
   .ai1{left:0;top:0;width:74%;height:68%;border-radius:var(--blob-1);}
-  .ai2{right:0;bottom:2%;width:50%;aspect-ratio:1;border-radius:var(--blob-3);border:8px solid var(--tint);}
-  .ai3{left:6%;bottom:0;width:30%;aspect-ratio:1;border-radius:50%;border:6px solid var(--tint);z-index:2;}
+  .ai2{right:0;bottom:2%;width:50%;aspect-ratio:1;border-radius:var(--blob-3);border:8px solid #fff;}
+  .ai3{left:6%;bottom:0;width:30%;aspect-ratio:1;border-radius:50%;border:6px solid #fff;z-index:2;}
   .about-text h2{font-size:clamp(2.1rem,4vw,3.2rem);margin-bottom:22px;}
   .about-text p{color:var(--muted);margin-bottom:16px;max-width:56ch;}
   .about-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-top:28px;}
@@ -237,8 +248,8 @@
   .check svg{width:12px;height:12px;}
 
   /* PROGRAMAS */
-  .programs{background:var(--color-secondary-blue);overflow:hidden;}
-  .programs::before{content:"";position:absolute;left:-180px;bottom:-200px;width:560px;height:560px;border-radius:var(--blob-1);background:rgba(42,173,217,.22);}
+  .programs{background:var(--tint);overflow:hidden;}
+  .programs::before{content:"";position:absolute;right:-200px;top:-160px;width:560px;height:560px;border-radius:var(--blob-1);background:rgba(13,98,163,.07);}
   .programs .container{position:relative;}
   .programs-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;}
   .program-card{position:relative;overflow:hidden;min-height:400px;color:#fff;display:flex;align-items:flex-end;isolation:isolate;box-shadow:0 26px 50px -26px rgba(7,24,44,.7);}
@@ -281,44 +292,78 @@
   .why-item h3{font-size:1.2rem;margin-bottom:6px;}
   .why-item p{color:var(--muted);font-size:.97rem;max-width:48ch;}
 
-  /* LOGRO */
-  .stories{background:var(--color-text-main);overflow:hidden;}
-  .stories::before{content:"";position:absolute;right:-200px;top:-180px;width:620px;height:620px;border-radius:var(--blob-2);background:rgba(13,98,163,.42);}
-  .stories-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center;position:relative;}
-  .stories h2{font-size:clamp(2.1rem,4vw,3.3rem);margin-bottom:22px;}
-  .stories .win{display:flex;gap:16px;align-items:flex-start;margin:30px 0 22px;padding:22px 24px;border:1px solid rgba(255,255,255,.22);border-radius:22px;}
-  .stories .win .icon-wrap{width:52px;height:52px;border-radius:50%;background:var(--color-button-primary);color:var(--color-text-main);}
-  .stories .win h3{font-size:1.1rem;line-height:1.4;}
-  .stories .who{margin-top:24px;font-weight:600;color:#fff;}
-  .stories .who span{display:block;font-weight:400;color:var(--color-accent-cyan);font-size:.88rem;}
-  .stories p{margin-bottom:14px;max-width:54ch;}
+  /* CAMPEONES */
+  .stories{background:linear-gradient(170deg,#0f2a4a 0%,#132740 100%);overflow:hidden;}
+  .stories::before{content:"";position:absolute;right:-220px;top:-200px;width:620px;height:620px;border-radius:var(--blob-2);background:rgba(13,98,163,.32);}
+  .stories::after{content:"";position:absolute;left:-200px;bottom:-240px;width:520px;height:520px;border-radius:var(--blob-1);background:rgba(42,173,217,.08);}
+  .stories .container{position:relative;z-index:1;}
+  .stories-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:72px;align-items:center;}
+  .stories h2{font-size:clamp(2.1rem,4vw,3.3rem);margin-bottom:24px;}
+  .stories .win{display:inline-flex;gap:12px;align-items:center;margin-bottom:26px;padding:8px 20px 8px 8px;border:1px solid rgba(255,255,255,.25);border-radius:60px;font-size:.88rem;font-weight:500;color:#fff;}
+  .stories .win .icon-wrap{width:38px;height:38px;border-radius:50%;background:#e2b84a;color:var(--color-text-main);}
+  .stories .win .icon-wrap svg{width:20px;height:20px;}
+  .stories .lead{font-size:1.18rem;color:#fff;font-weight:500;line-height:1.55;}
+  .stories p{margin-bottom:16px;max-width:56ch;}
+  .stories .who{margin-top:26px;font-weight:600;color:#fff;}
+  .stories .who span{display:block;font-weight:400;color:#9fdcf3;font-size:.88rem;}
   .stories-imgs{position:relative;aspect-ratio:1/.95;}
   .stories-imgs .ph{position:absolute;box-shadow:0 26px 50px -20px rgba(0,0,0,.55);}
   .si1{left:0;top:0;width:82%;aspect-ratio:4/3;border-radius:36px 36px 140px 36px;}
-  .si2{right:0;top:30%;width:38%;aspect-ratio:3/4;border-radius:var(--blob-2);border:7px solid var(--color-text-main);z-index:2;}
-  .si3{left:8%;bottom:0;width:46%;aspect-ratio:4/3;border-radius:36px 140px 36px 36px;border:7px solid var(--color-text-main);z-index:3;}
+  .si2{right:0;top:30%;width:38%;aspect-ratio:3/4;border-radius:var(--blob-2);border:7px solid #132740;z-index:2;}
+  .si3{left:8%;bottom:0;width:46%;aspect-ratio:4/3;border-radius:36px 140px 36px 36px;border:7px solid #132740;z-index:3;}
+  .champ-band{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:72px;}
+  .champ-band .ph{aspect-ratio:3/4;border-radius:30px;box-shadow:0 20px 40px -22px rgba(0,0,0,.6);}
+  .champ-band .ph:nth-child(1){border-radius:30px 30px 30px 90px;}
+  .champ-band .ph:nth-child(2){border-radius:90px 30px 30px 30px;margin-top:28px;}
+  .champ-band .ph:nth-child(3){border-radius:30px 90px 30px 30px;}
+  .champ-band .ph:nth-child(4){border-radius:30px 30px 90px 30px;margin-top:28px;}
 
-  /* VALORES */
-  .values-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start;}
-  .values-wrap .section-head{margin-bottom:0;position:sticky;top:110px;}
-  .values-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;}
-  .value{padding:30px 0;border-top:2px solid var(--color-button-primary);}
-  .value h3{font-size:1.2rem;margin-bottom:10px;}
-  .value p{color:var(--muted);font-size:.96rem;}
+  /* UNIVERSIDADES */
+  .unis{background:var(--color-background);}
+  .unis-top{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
+  .unis-intro h2{font-size:clamp(2.1rem,4vw,3.3rem);margin-bottom:22px;}
+  .unis-intro p{color:var(--muted);margin-bottom:16px;max-width:54ch;}
+  .becas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+  .beca{border-radius:26px 26px 26px 70px;padding:24px 24px 24px 26px;background:var(--tint);border:1px solid var(--line);}
+  .beca strong{display:block;font-family:'League Spartan',sans-serif;font-weight:700;font-size:2.8rem;line-height:1;color:var(--color-secondary-blue);}
+  .beca span{display:block;margin-top:8px;font-size:.92rem;font-weight:500;line-height:1.4;}
+  .beca small{display:block;margin-top:8px;font-size:.78rem;color:var(--muted);line-height:1.4;}
+  .unis-list{display:grid;grid-template-columns:1fr;}
+  .unis-list h3{font-size:1.1rem;margin-bottom:6px;}
+  .uni{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 4px;border-bottom:1px solid var(--line);transition:transform 300ms var(--ease-out);}
+  .uni b{font-weight:500;font-size:1rem;}
+  .uni small{color:var(--color-secondary-blue);font-size:.82rem;font-weight:500;white-space:nowrap;}
+  @media (hover:hover) and (pointer:fine){.uni:hover{transform:translateX(6px);}}
+  .uni-programs{margin-top:64px;}
+  .uni-programs h3{font-size:1.15rem;margin-bottom:18px;text-align:center;}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;}
+  .chip{padding:12px 22px;border-radius:60px;background:var(--tint);border:1px solid var(--line);font-size:.92rem;font-weight:500;}
+  .fair{margin-top:64px;border-radius:40px 40px 40px 120px;background:linear-gradient(150deg,#0f2a4a 0%,#0d62a3 100%);color:#fff;padding:48px 52px;display:grid;grid-template-columns:1.3fr auto;gap:32px;align-items:center;}
+  .fair h3{color:#fff;font-size:1.5rem;margin-bottom:10px;}
+  .fair p{color:#dbe9f5;max-width:60ch;}
+  .fair .btn{background:#fff;color:var(--color-text-main);}
+  @media (hover:hover) and (pointer:fine){.fair .btn:hover{background:var(--color-accent-cyan);}}
 
   /* DESTINOS */
   .destinos{background:var(--tint);}
-  .destinos-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px;}
-  .destino{position:relative;overflow:hidden;border-radius:28px;display:flex;align-items:flex-end;padding:20px 22px;color:#fff;background-color:var(--color-text-main);isolation:isolate;}
-  .destino:nth-child(1){grid-column:span 2;grid-row:span 2;border-radius:28px 28px 28px 120px;}
-  .destino:nth-child(3){border-radius:28px 100px 28px 28px;}
-  .destino:nth-child(7){grid-column:span 2;}
-  .destino:nth-child(9){grid-column:span 2;border-radius:100px 28px 28px 28px;}
-  .destino:nth-child(10){grid-column:span 2;border-radius:28px 28px 100px 28px;}
+  .destinos-top{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .dtop{position:relative;min-height:460px;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:28px;isolation:isolate;background:var(--color-text-main);}
+  .dtop:nth-child(1){border-radius:34px 34px 34px 130px;}
+  .dtop:nth-child(2){border-radius:34px;}
+  .dtop:nth-child(3){border-radius:34px 130px 34px 34px;}
+  .dtop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1000ms var(--ease-out);}
+  .dtop::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,39,64,0) 40%,rgba(19,39,64,.88) 100%);}
+  .dtop h3{color:#fff;font-family:'League Spartan',sans-serif;font-weight:700;font-size:2rem;letter-spacing:0;}
+  .dtop p{color:#e1ecf6;font-size:.92rem;line-height:1.5;max-width:34ch;}
+  .tag{align-self:flex-start;background:#fff;color:var(--color-text-main);font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:40px;}
+  .destinos-more{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px;}
+  .destino{position:relative;overflow:hidden;border-radius:26px;height:190px;display:flex;align-items:flex-end;padding:18px 20px;color:#fff;background-color:var(--color-text-main);isolation:isolate;}
+  .destino:nth-child(odd){border-radius:26px 26px 26px 70px;}
+  .destino:nth-child(even){border-radius:26px 70px 26px 26px;}
   .destino img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1000ms var(--ease-out);}
   .destino::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,39,64,0) 45%,rgba(19,39,64,.82) 100%);}
-  .destino span{font-family:'League Spartan',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:.01em;}
-  @media (hover:hover) and (pointer:fine){.destino:hover img{transform:scale(1.07);}}
+  .destino span{font-family:'League Spartan',sans-serif;font-weight:700;font-size:1.15rem;}
+  @media (hover:hover) and (pointer:fine){.destino:hover img,.dtop:hover img{transform:scale(1.07);}}
 
   /* GALERIA */
   .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px;}
@@ -338,14 +383,15 @@
 
   /* EQUIPO */
   .team{background:var(--tint);}
-  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:900px;margin:0 auto;}
-  .team-card{text-align:center;}
-  .team-photo{width:min(100%,240px);aspect-ratio:1;margin:0 auto 24px;border:5px solid var(--color-button-primary);background:#fff;}
-  .team-card:nth-child(1) .team-photo{border-radius:var(--blob-1);}
-  .team-card:nth-child(2) .team-photo{border-radius:var(--blob-2);}
-  .team-card:nth-child(3) .team-photo{border-radius:var(--blob-3);}
-  .team-card h3{font-size:1.2rem;margin-bottom:2px;}
-  .team-card span{color:var(--color-secondary-blue);font-weight:500;font-size:.92rem;}
+  .team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 28px;max-width:1152px;margin:0 auto;}
+  .team-card{text-align:center;width:min(100%,200px);}
+  .team-photo{width:min(100%,180px);aspect-ratio:1;margin:0 auto 22px;border:4px solid var(--color-button-primary);background:#fff;}
+  .team-card:nth-child(3n+1) .team-photo{border-radius:var(--blob-1);}
+  .team-card:nth-child(3n+2) .team-photo{border-radius:var(--blob-2);}
+  .team-card:nth-child(3n) .team-photo{border-radius:var(--blob-3);}
+  .monogram{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:linear-gradient(145deg,#0d62a3,#132740);color:#fff;font-family:'League Spartan',sans-serif;font-weight:700;font-size:3.6rem;letter-spacing:.02em;}
+  .team-card h3{font-size:1.15rem;margin-bottom:2px;}
+  .team-card span.role{color:var(--color-secondary-blue);font-weight:500;font-size:.92rem;}
 
   /* CONTACTO */
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;}
@@ -392,16 +438,22 @@
     .nav-cta{text-align:center;margin-top:6px;}
     .burger{display:block;}
     header{background:#fff;box-shadow:0 4px 18px rgba(19,39,64,.08);}
-    .hero{padding:120px 0 70px;}
-    .hero-grid,.about-grid,.why-grid,.stories-grid,.contact-grid,.services-grid,.values-wrap{grid-template-columns:1fr;gap:56px;}
+    header .logo-text,header nav a:not(.nav-cta){color:var(--color-text-main)!important;}
+    header .logo-text span{color:var(--color-secondary-blue)!important;}
+    header .nav-cta{background:var(--color-text-main)!important;color:#fff!important;}
+    .hero{padding:118px 0 70px;}
+    .hero-grid,.about-grid,.why-grid,.stories-grid,.contact-grid,.services-grid,.unis-top{grid-template-columns:1fr;gap:56px;}
     .hero-media{margin:0 auto;}
-    .services-side,.values-wrap .section-head{position:static;}
+    .services-side{position:static;}
+    .destinos-top{grid-template-columns:1fr 1fr;}
+    .dtop{min-height:380px;}
+    .dtop:nth-child(3){grid-column:span 2;min-height:320px;}
+    .destinos-more{grid-template-columns:repeat(3,1fr);}
+    .champ-band{grid-template-columns:repeat(2,1fr);margin-top:56px;}
+    .fair{grid-template-columns:1fr;padding:38px 32px;}
     .services-side .ph{display:none;}
     .program-card:nth-child(n){grid-column:span 6;min-height:340px;}
     .program-card:nth-child(5){grid-column:span 12;}
-    .destinos-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px;}
-    .destino:nth-child(n){grid-column:auto;grid-row:auto;}
-    .destino:nth-child(1){grid-column:span 2;}
     .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:210px;}
     .g:nth-child(n){grid-column:auto;grid-row:auto;}
     .g1,.g3,.g6,.g8{grid-row:span 2;}
@@ -416,11 +468,16 @@
     .hero-stats{flex-wrap:wrap;gap:20px 0;}
     .hero-stats div{padding-right:18px;margin-right:18px;}
     .hm-badge{max-width:230px;font-size:.74rem;}
-    .about-list,.services-list,.values-grid{grid-template-columns:1fr;}
+    .about-list,.services-list,.becas{grid-template-columns:1fr;}
+    .destinos-top{grid-template-columns:1fr;}
+    .dtop:nth-child(3){grid-column:auto;}
+    .dtop{min-height:340px;}
+    .destinos-more{grid-template-columns:repeat(2,1fr);}
+    .destino:last-child{grid-column:span 2;}
+    .champ-band .ph:nth-child(n){margin-top:0;}
     .program-card:nth-child(n){grid-column:span 12;min-height:320px;}
-    .team-grid{grid-template-columns:1fr;gap:44px;}
     .contact-form-wrap{padding:28px 22px 44px;border-radius:30px 30px 80px 30px;}
-    .stories .win{padding:18px;}
+    .fair{padding:32px 24px;border-radius:30px 30px 30px 80px;}
   }
 
   @media (prefers-reduced-motion:reduce){
@@ -437,7 +494,7 @@
 <header id="top">
   <div class="nav-wrap">
     <a href="#inicio" class="logo" aria-label="Your International Choice, inicio">
-      <img src="images/logo-yic.png" alt="" width="50" height="48">
+      <span class="mark"><img src="images/logo-yic.png" alt="" width="40" height="38"></span>
       <div class="logo-text">YIC <span>Your International Choice</span></div>
     </a>
     <nav aria-label="Principal">
@@ -445,6 +502,7 @@
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#programas">Programas</a></li>
+        <li><a href="#universidades">Universidades</a></li>
         <li><a href="#destinos">Destinos</a></li>
         <li><a href="#equipo">Equipo</a></li>
         <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
@@ -459,14 +517,14 @@
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1>Tu mundo <span class="script">empieza</span> con la elección correcta.</h1>
-      <p class="lead">Más de 10 años creando experiencias únicas de intercambio para grupos de colegio y personas individuales en Ecuador. Cursos de idioma, Au Pair, estudio y trabajo, educación superior y consultoría de visas: te acompañamos en cada paso.</p>
+      <p class="lead">Somos una agencia especializada en estudios en el exterior, con más de 15 años de experiencia. Acompañamos a colegios, familias y estudiantes en cada paso, desde la elección del programa hasta el regreso a casa. Nos encantaría conocer sus objetivos y proponerle la mejor alternativa.</p>
       <div class="hero-btns">
-        <a href="#contacto" class="btn">Da el primer paso <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#contacto" class="btn">Agenda una asesoría <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="#programas" class="btn btn-ghost">Ver programas</a>
       </div>
       <div class="hero-stats">
-        <div><strong>10+</strong><span>Años de experiencia</span></div>
-        <div><strong>10+</strong><span>Destinos internacionales</span></div>
+        <div><strong>15+</strong><span>Años de experiencia</span></div>
+        <div><strong>500+</strong><span>Universidades en todos los continentes</span></div>
         <div><strong>100%</strong><span>Acompañamiento personalizado</span></div>
       </div>
       <p class="hero-where"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>Agencia de estudios en el exterior · Ecuador</p>
@@ -487,7 +545,7 @@
         </defs>
         <path id="flightPath" d="M2 628 C60 596 108 530 120 474 C130 428 176 398 208 420 C240 442 218 492 176 486 C134 480 150 420 244 358 C336 298 430 292 520 128" stroke="#b68413" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round" mask="url(#reveal)"/>
         <g id="plane">
-          <g transform="translate(-16 -16) scale(1.35)"><path d="M23.5 12.2c0-.9-.7-1.6-1.6-1.6H15L9.4 2.4H7l2.6 8.2H4.5L2.8 8.6H1l1.1 3.4L1 15.4h1.8l1.7-2h5.1L7 21.6h2.4l5.6-8H22c.9 0 1.5-.7 1.5-1.4z" fill="#132740"/></g>
+          <g transform="translate(-16 -16) scale(1.35)"><path d="M23.5 12.2c0-.9-.7-1.6-1.6-1.6H15L9.4 2.4H7l2.6 8.2H4.5L2.8 8.6H1l1.1 3.4L1 15.4h1.8l1.7-2h5.1L7 21.6h2.4l5.6-8H22c.9 0 1.5-.7 1.5-1.4z" fill="#fff"/></g>
           <animateMotion id="planeMotion" dur="2.6s" begin="0.5s" fill="freeze" rotate="auto" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".23 1 .32 1"><mpath href="#flightPath"/></animateMotion>
         </g>
       </svg>
@@ -511,8 +569,8 @@
     </div>
     <div class="about-text">
       <h2 class="reveal">Your International <span class="script">Choice</span></h2>
-      <p class="reveal" style="--d:80ms">Nuestra misión es transformar vidas por medio de la educación internacional. Somos tu agencia de estudios en el exterior en Ecuador, con más de una década ayudando a estudiantes y familias a cumplir el sueño de vivir una experiencia internacional.</p>
-      <p class="reveal" style="--d:140ms">Acompañamos a grupos de colegio y a personas individuales desde la elección del programa hasta el regreso a casa, con asesoría cercana en cada etapa del proceso.</p>
+      <p class="reveal" style="--d:80ms">Nuestra misión es transformar vidas por medio de la educación internacional. Somos representantes de reconocidas instituciones educativas y, desde hace más de 15 años, orientamos a estudiantes y familias en Ecuador para que vivan una experiencia internacional con respaldo.</p>
+      <p class="reveal" style="--d:140ms">Trabajamos con grupos de colegio y con personas individuales. Primero escuchamos sus intereses y luego proponemos, con claridad, la alternativa que más le conviene, desde la elección del programa hasta el regreso a casa.</p>
       <ul class="about-list reveal" style="--d:220ms">
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Trámites de visa</li>
         <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Traducciones oficiales</li>
@@ -525,11 +583,11 @@
   </div>
 </section>
 
-<section class="programs on-dark" id="programas">
+<section class="programs" id="programas">
   <div class="container">
     <div class="section-head">
       <h2 class="reveal">Un programa para cada <span class="script">sueño</span></h2>
-      <p class="reveal" style="--d:80ms">Desde cursos de idioma hasta educación superior: te asesoramos paso a paso durante todo el proceso.</p>
+      <p class="reveal" style="--d:80ms">Cursos de idioma, campamentos de verano, programas preuniversitarios y educación superior. Cuéntenos su objetivo y coordinamos la mejor ruta.</p>
     </div>
     <div class="programs-grid">
       <article class="program-card reveal scale">
@@ -561,7 +619,7 @@
     <div class="services-side">
       <div class="section-head">
         <h2 class="reveal">Te acompañamos en <span class="script">todo</span></h2>
-        <p class="reveal" style="--d:80ms">Servicios de acompañamiento integral para que tu experiencia en el exterior sea segura y sin contratiempos.</p>
+        <p class="reveal" style="--d:80ms">Nos encargamos de los trámites para que usted se concentre en lo importante: su experiencia. Visas, seguros, pasajes y más, con un solo equipo.</p>
       </div>
       <div class="ph blob-2 reveal scale" style="--d:160ms"><img src="images/fotos/profes-lasalle.jpg" alt="Asesoras de YIC acompañando a estudiantes en el exterior" loading="lazy" decoding="async" width="900" height="1600"></div>
     </div>
@@ -591,7 +649,7 @@
     <div>
       <div class="section-head" style="margin-bottom:28px">
         <h2 class="reveal">Experiencia <span class="script">comprobada</span></h2>
-        <p class="reveal" style="--d:80ms">Equipo especializado y acompañamiento personalizado en cada etapa del proceso, desde la elección del destino hasta el retorno a casa.</p>
+        <p class="reveal" style="--d:80ms">Un equipo especializado que acompaña cada etapa del proceso, desde la elección del destino hasta el retorno a casa.</p>
       </div>
       <div class="why-list">
         <div class="why-item reveal">
@@ -612,37 +670,74 @@
 </section>
 
 <section class="stories on-dark" id="historias">
-  <div class="container stories-grid">
-    <div>
-      <h2 class="reveal">Experiencias que <span class="script">transforman</span></h2>
-      <p class="reveal" style="--d:80ms">Resultados reales de nuestros estudiantes en competencias e intercambios internacionales.</p>
-      <div class="win reveal" style="--d:140ms">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" style="width:26px;height:26px"><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7 4h10v6a5 5 0 01-10 0V4z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M7 6H5a2 2 0 000 4h2M17 6h2a2 2 0 010 4h-2" stroke="currentColor" stroke-width="1.9"/></svg></div>
-        <h3>Primer lugar para la delegación de APCh en el Global Academic Championship 2026</h3>
+  <div class="container">
+    <div class="stories-grid">
+      <div>
+        <p class="win reveal"><span class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 4h10v6a5 5 0 01-10 0V4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H5a2 2 0 000 4h2M17 6h2a2 2 0 010 4h-2" stroke="currentColor" stroke-width="2"/></svg></span>Primer lugar · Delegación APCh</p>
+        <h2 class="reveal" style="--d:60ms">Ganadores del Global Academic <span class="script">Championship</span> 2026</h2>
+        <p class="lead reveal" style="--d:120ms">¡Felicitamos a la Unidad Educativa “Ángel Polibio Chaves” por convertirse en los grandes ganadores del Global Academic Championship 2026!</p>
+        <p class="reveal" style="--d:170ms">Este importante logro es el resultado de su esfuerzo, dedicación y compromiso con la excelencia académica.</p>
+        <p class="reveal" style="--d:210ms">En Your International Choice nos sentimos orgullosos de haber sido parte de este camino y agradecemos profundamente la confianza depositada en nuestro equipo para hacer realidad esta meta.</p>
+        <p class="reveal" style="--d:250ms">¡Les deseamos muchos más éxitos y que este sea solo el comienzo de grandes oportunidades internacionales!</p>
       </div>
-      <p class="reveal" style="--d:200ms">Primer lugar en una de las competencias académicas internacionales más importantes del año, enfrentando a estudiantes de distintos países y demostrando el talento ecuatoriano en un escenario global.</p>
-      <p class="reveal" style="--d:240ms">Detrás de cada logro hay preparación académica, acompañamiento antes, durante y después del programa, y logística internacional. Con Your International Choice no solo organizamos programas en el exterior: ayudamos a que los estudiantes vivan experiencias que transforman su futuro y fortalecen su perfil académico desde temprana edad.</p>
-      <p class="who reveal" style="--d:280ms">Delegación APCh <span>Global Academic Championship 2026</span></p>
+      <div class="stories-imgs">
+        <div class="ph si1 reveal scale"><img src="images/apch/apch-delegacion.jpg" alt="Delegación de la Unidad Educativa Ángel Polibio Chaves con su uniforme en Inglaterra" loading="lazy" decoding="async" width="1600" height="1200"></div>
+        <div class="ph si2 reveal scale" style="--d:140ms"><img src="images/apch/apch-finales.jpg" alt="Estudiantes de APCh con la bandera de Ecuador en la gran final" loading="lazy" decoding="async" width="1200" height="1600" style="object-position:50% 55%"></div>
+        <div class="ph si3 reveal scale" style="--d:260ms"><img src="images/apch/apch-embankment.jpg" alt="Delegación APCh con su bandera junto al río Támesis" loading="lazy" decoding="async" width="1600" height="1200"></div>
+      </div>
     </div>
-    <div class="stories-imgs">
-      <div class="ph si1 reveal scale"><img src="images/fotos/winners-apch.jpg" alt="Delegación ecuatoriana celebrando en el escenario del Global Academic Championship" loading="lazy" decoding="async" width="1600" height="1200"></div>
-      <div class="ph si2 reveal scale" style="--d:140ms"><img src="images/experiencia-5.jpeg" alt="Estudiantes YIC bajo las banderas del mundo en un evento internacional" loading="lazy" decoding="async" style="object-position:55% 50%"></div>
-      <div class="ph si3 reveal scale" style="--d:260ms"><img src="images/fotos/awards-1.jpg" alt="Equipo ecuatoriano premiado con su bandera en la ceremonia de premiación" loading="lazy" decoding="async" width="1600" height="900"></div>
+    <div class="champ-band">
+      <div class="ph reveal scale"><img src="images/apch/apch-big-ben.jpg" alt="Estudiantes de APCh con su bandera frente al Big Ben" loading="lazy" decoding="async" width="1200" height="1600"></div>
+      <div class="ph reveal scale" style="--d:80ms"><img src="images/apch/apch-london-eye.jpg" alt="Delegación APCh en un paseo en barco por Londres" loading="lazy" decoding="async" width="1600" height="1200"></div>
+      <div class="ph reveal scale" style="--d:160ms"><img src="images/apch/apch-ceremonia.jpg" alt="Ceremonia de premiación del Global Academic Championship" loading="lazy" decoding="async" width="1600" height="1200"></div>
+      <div class="ph reveal scale" style="--d:240ms"><img src="images/fotos/winners-apch.jpg" alt="Celebración de la delegación ecuatoriana en el escenario del campeonato" loading="lazy" decoding="async" width="1600" height="1200"></div>
     </div>
   </div>
 </section>
 
-<section class="values">
-  <div class="container values-wrap">
-    <div class="section-head">
-      <h2 class="reveal">Lo que nos <span class="script">guía</span></h2>
-      <p class="reveal" style="--d:80ms">Los principios detrás de cada programa que diseñamos para ti.</p>
+<section class="unis" id="universidades">
+  <div class="container">
+    <div class="unis-top">
+      <div class="unis-intro">
+        <h2 class="reveal">Universidades e instituciones <span class="script">aliadas</span></h2>
+        <p class="reveal" style="--d:80ms">Somos representantes de reconocidas instituciones educativas y tenemos acceso a una oferta de más de 500 universidades en distintos destinos del mundo. Con gusto orientamos a cada estudiante hacia la que mejor se ajuste a su perfil y a sus objetivos.</p>
+        <p class="reveal" style="--d:130ms">Contamos con oportunidades académicas en Portugal, Reino Unido, Canadá, Francia, Alemania y Estados Unidos, y con becas que permiten acceder a condiciones preferenciales.</p>
+        <div class="becas reveal" style="--d:180ms">
+          <div class="beca"><strong>80%</strong><span>Becas de hasta el 80% en Portugal</span></div>
+          <div class="beca"><strong>40%</strong><span>Becas de hasta el 40% en Inglaterra</span></div>
+        </div>
+        <p class="reveal" style="--d:220ms;font-size:.8rem;margin-top:12px">Aplican requisitos y condiciones según cada institución y programa.</p>
+      </div>
+      <div class="unis-list">
+        <h3 class="reveal">Instituciones destacadas</h3>
+        <div class="uni reveal"><b>University of Greenwich</b><small>Inglaterra</small></div>
+        <div class="uni reveal" style="--d:40ms"><b>University of Aveiro</b><small>Portugal</small></div>
+        <div class="uni reveal" style="--d:70ms"><b>University of Coimbra</b><small>Portugal</small></div>
+        <div class="uni reveal" style="--d:100ms"><b>Ottawa</b><small>Canadá</small></div>
+        <div class="uni reveal" style="--d:130ms"><b>Séneca</b><small>Canadá</small></div>
+        <div class="uni reveal" style="--d:160ms"><b>Centennial College</b><small>Canadá</small></div>
+        <div class="uni reveal" style="--d:190ms"><b>ESSCA</b><small>Francia</small></div>
+        <div class="uni reveal" style="--d:220ms"><b>ICN</b><small>Francia y Alemania</small></div>
+        <div class="uni reveal" style="--d:250ms"><b>Schiller University</b><small>Estados Unidos</small></div>
+      </div>
     </div>
-    <div class="values-grid">
-      <div class="value reveal"><h3>Presteza y rapidez</h3><p>Atención eficiente y ágil, sin abrir mano de la calidad en cada entrega.</p></div>
-      <div class="value reveal" style="--d:80ms"><h3>Transparencia y cuidado</h3><p>Claridad en toda la información, con atención constante para garantizar tu confianza.</p></div>
-      <div class="value reveal" style="--d:140ms"><h3>Empatía en el trato</h3><p>Te ponemos al centro, escuchando tus necesidades y ofreciendo soluciones a tu medida.</p></div>
-      <div class="value reveal" style="--d:220ms"><h3>Foco en tu éxito</h3><p>Trabajamos para que alcances tus objetivos, con soporte completo para tu crecimiento.</p></div>
+    <div class="uni-programs">
+      <h3 class="reveal">También disponemos de programas de</h3>
+      <div class="chips">
+        <span class="chip reveal">Educación superior y carreras universitarias en el exterior</span>
+        <span class="chip reveal" style="--d:40ms">Programas de idiomas</span>
+        <span class="chip reveal" style="--d:80ms">Campamentos de verano</span>
+        <span class="chip reveal" style="--d:120ms">Programas preuniversitarios</span>
+        <span class="chip reveal" style="--d:160ms">Experiencias académicas internacionales</span>
+        <span class="chip reveal" style="--d:200ms">Otras alternativas de formación y preparación internacional</span>
+      </div>
+    </div>
+    <div class="fair reveal">
+      <div>
+        <h3>¿Su institución organiza ferias académicas o universitarias?</h3>
+        <p>Nos ponemos a su disposición para ser considerados en las próximas ferias. Estaremos encantados de participar y brindar a sus estudiantes información y asesoría sobre diferentes alternativas de formación internacional.</p>
+      </div>
+      <a href="#contacto" class="btn">Coordinemos una visita <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </section>
@@ -650,20 +745,20 @@
 <section class="destinos" id="destinos">
   <div class="container">
     <div class="section-head center">
-      <h2 class="reveal">Descubre a dónde <span class="script">puedes llegar</span></h2>
-      <p class="reveal" style="--d:80ms">Te guiamos para encontrar el lugar ideal para estudiar, trabajar o vivir una experiencia internacional inolvidable.</p>
+      <h2 class="reveal">Nuestros destinos <span class="script">top</span></h2>
+      <p class="reveal" style="--d:80ms">Portugal, Inglaterra y Canadá lideran nuestras propuestas. Si busca otro destino, también lo coordinamos.</p>
     </div>
-    <div class="destinos-grid">
-      <div class="destino reveal scale"><img src="images/destinos/destino-reino-unido.jpg" alt="" loading="lazy" decoding="async"><span>Reino Unido</span></div>
-      <div class="destino reveal scale" style="--d:60ms"><img src="images/destinos/destino-republica-checa.jpg" alt="" loading="lazy" decoding="async"><span>República Checa</span></div>
-      <div class="destino reveal scale" style="--d:110ms"><img src="images/destinos/destino-francia.jpg" alt="" loading="lazy" decoding="async"><span>Francia</span></div>
-      <div class="destino reveal scale" style="--d:90ms"><img src="images/destinos/destino-canada.jpg" alt="" loading="lazy" decoding="async"><span>Canadá</span></div>
-      <div class="destino reveal scale"><img src="images/destinos/destino-irlanda.jpg" alt="" loading="lazy" decoding="async"><span>Irlanda</span></div>
-      <div class="destino reveal scale" style="--d:70ms"><img src="images/destinos/destino-malta.jpg" alt="" loading="lazy" decoding="async"><span>Malta</span></div>
-      <div class="destino reveal scale" style="--d:120ms"><img src="images/destinos/destino-estados-unidos.jpg" alt="" loading="lazy" decoding="async"><span>Estados Unidos</span></div>
-      <div class="destino reveal scale"><img src="images/destinos/destino-australia.jpg" alt="" loading="lazy" decoding="async"><span>Australia</span></div>
-      <div class="destino reveal scale" style="--d:70ms"><img src="images/destinos/destino-dubai.jpg" alt="" loading="lazy" decoding="async"><span>Dubái</span></div>
-      <div class="destino reveal scale" style="--d:130ms"><img src="images/destinos/destino-nueva-zelanda.jpg" alt="" loading="lazy" decoding="async"><span>Nueva Zelanda</span></div>
+    <div class="destinos-top">
+      <article class="dtop reveal scale"><img src="images/fotos/aveiro-3.jpg" alt="Estudiantes YIC en Aveiro, Portugal" loading="lazy" decoding="async" style="object-position:50% 70%"><span class="tag">Becas de hasta el 80%</span><h3>Portugal</h3><p>Universidad de Aveiro y Coimbra, entre otras opciones de educación superior.</p></article>
+      <article class="dtop reveal scale" style="--d:100ms"><img src="images/fotos/london-lasalle.jpg" alt="Estudiantes YIC frente al Big Ben en Londres" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="tag">Becas de hasta el 40%</span><h3>Inglaterra</h3><p>University of Greenwich y experiencias académicas en Londres.</p></article>
+      <article class="dtop reveal scale" style="--d:200ms"><img src="images/apch/toronto-casa-loma.jpg" alt="Estudiantes YIC en Casa Loma, Toronto" loading="lazy" decoding="async"><span class="tag">Colleges y universidades</span><h3>Canadá</h3><p>Ottawa, Séneca y Centennial College.</p></article>
+    </div>
+    <div class="destinos-more">
+      <div class="destino reveal scale"><img src="images/destinos/destino-republica-checa.jpg" alt="" loading="lazy" decoding="async"><span>República Checa</span></div>
+      <div class="destino reveal scale" style="--d:60ms"><img src="images/destinos/destino-francia.jpg" alt="" loading="lazy" decoding="async"><span>Francia</span></div>
+      <div class="destino reveal scale" style="--d:110ms"><img src="images/destinos/destino-malta.jpg" alt="" loading="lazy" decoding="async"><span>Malta</span></div>
+      <div class="destino reveal scale" style="--d:160ms"><img src="images/destinos/destino-estados-unidos.jpg" alt="" loading="lazy" decoding="async"><span>Estados Unidos</span></div>
+      <div class="destino reveal scale" style="--d:210ms"><img src="images/destinos/destino-dubai.jpg" alt="" loading="lazy" decoding="async"><span>Dubái</span></div>
     </div>
   </div>
 </section>
@@ -683,8 +778,8 @@
       <figure class="g g6 reveal scale"><img src="images/fotos/london-lasalle.jpg" alt="Estudiantes YIC frente al Big Ben en Londres" loading="lazy" decoding="async" style="object-position:50% 40%"></figure>
       <figure class="g g7 reveal scale" style="--d:60ms"><img src="images/fotos/inglaterra-apch-1.jpg" alt="Estudiantes YIC frente al castillo de Windsor" loading="lazy" decoding="async" style="object-position:50% 45%"></figure>
       <figure class="g g8 reveal scale" style="--d:100ms"><img src="images/experiencia-4.jpeg" alt="Estudiantes YIC con una bandera junto al Tower Bridge" loading="lazy" decoding="async"></figure>
-      <figure class="g g9 reveal scale"><img src="images/fotos/aveiro-3.jpg" alt="Pareja de estudiantes YIC en una calle de Aveiro" loading="lazy" decoding="async" style="object-position:50% 60%"></figure>
-      <figure class="g g10 reveal scale" style="--d:60ms"><img src="images/experiencia-2.jpeg" alt="Estudiantes YIC en el aula de un curso de inglés" loading="lazy" decoding="async" style="object-position:50% 70%"></figure>
+      <figure class="g g9 reveal scale"><img src="images/apch/paris-1.jpg" alt="Estudiantes YIC en París con la Torre Eiffel" loading="lazy" decoding="async" style="object-position:50% 40%"></figure>
+      <figure class="g g10 reveal scale" style="--d:60ms"><img src="images/apch/grecia.jpg" alt="Estudiantes YIC frente al Partenón en Atenas, Grecia" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
     </div>
   </div>
 </section>
@@ -693,23 +788,28 @@
   <div class="container">
     <div class="section-head center">
       <h2 class="reveal">Nuestro <span class="script">equipo</span></h2>
-      <p class="reveal" style="--d:80ms">Especialistas comprometidos con tu proceso académico y tu crecimiento personal en cada programa.</p>
+      <p class="reveal" style="--d:80ms">Especialistas comprometidos con su proceso académico y su crecimiento personal en cada programa.</p>
     </div>
     <div class="team-grid">
       <div class="team-card reveal">
         <div class="ph team-photo"><img src="images/equipo-carlos.png" alt="Carlos Oña, CEO de Your International Choice" loading="lazy" decoding="async"></div>
-        <h3>Carlos Oña</h3>
-        <span>CEO</span>
+        <h3>Carlos Oña</h3><span class="role">CEO</span>
       </div>
-      <div class="team-card reveal" style="--d:100ms">
-        <div class="ph team-photo"><img src="images/equipo-azucena.png" alt="Azucena Flores, Directora Comercial de Your International Choice" loading="lazy" decoding="async"></div>
-        <h3>Azucena Flores</h3>
-        <span>Directora Comercial</span>
+      <div class="team-card reveal" style="--d:80ms">
+        <div class="ph team-photo"><img src="images/equipo-azucena.png" alt="Azucena Flores, Business Manager de Your International Choice" loading="lazy" decoding="async"></div>
+        <h3>Azucena Flores</h3><span class="role">Business Manager</span>
       </div>
-      <div class="team-card reveal" style="--d:200ms">
-        <div class="ph team-photo"><img src="images/equipo-melany.png" alt="Melany Vasco, Asesora Académica de Your International Choice" loading="lazy" decoding="async"></div>
-        <h3>Melany Vasco</h3>
-        <span>Asesora Académica</span>
+      <div class="team-card reveal" style="--d:160ms">
+        <div class="ph team-photo"><img src="images/equipo-melany.png" alt="Melany Vasco, Educational Advisor de Your International Choice" loading="lazy" decoding="async"></div>
+        <h3>Melany Vasco</h3><span class="role">Educational Advisor</span>
+      </div>
+      <div class="team-card reveal" style="--d:240ms">
+        <div class="ph team-photo"><div class="monogram" role="img" aria-label="Emilio Simba">ES</div></div>
+        <h3>Emilio Simba</h3><span class="role">Educational Advisor</span>
+      </div>
+      <div class="team-card reveal" style="--d:320ms">
+        <div class="ph team-photo"><div class="monogram" role="img" aria-label="Margarita Jácome">MJ</div></div>
+        <h3>Margarita Jácome</h3><span class="role">Management Assistant</span>
       </div>
     </div>
   </div>
@@ -718,8 +818,8 @@
 <section id="contacto">
   <div class="container contact-grid">
     <div class="contact-info">
-      <h2 class="reveal">Entra en contacto con nuestros <span class="script">especialistas</span></h2>
-      <p class="reveal" style="--d:80ms">No pierdas la oportunidad de dar el siguiente paso en tu carrera internacional. Escríbenos y te asesoramos sin costo.</p>
+      <h2 class="reveal">Conversemos sobre su próximo paso <span class="script">internacional</span></h2>
+      <p class="reveal" style="--d:80ms">Escríbanos y coordinamos una asesoría, una reunión o una visita a su institución. Quedamos atentos a su disponibilidad.</p>
       <div class="contact-item reveal">
         <div class="icon-wrap ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
         <div><h3>Oficina</h3><p>Edificio Plaza San Sebastián, Piso 2, Local 9 — Calle Isla San Cristóbal, San Rafael, Valle de los Chillos, Sangolquí, Ecuador</p></div>
@@ -758,7 +858,7 @@
           <span class="badge"><img src="images/logo-yic.png" alt="" width="40" height="38"></span>
           <span>Your International Choice</span>
         </div>
-        <p style="max-width:340px;font-size:.92rem;">Agencia de estudios en el exterior en Ecuador. Programas internacionales que inspiran, desde 9 años hasta adultos.</p>
+        <p style="max-width:340px;font-size:.92rem;">Agencia especializada en estudios en el exterior, con más de 15 años de experiencia. Programas internacionales desde 9 años hasta adultos.</p>
         <div class="footer-social">
           <a href="https://www.facebook.com/Yourinternationalchoice" target="_blank" rel="noopener" aria-label="Facebook"><img src="iconos redes/facebook.png" alt=""></a>
           <a href="https://www.instagram.com/yourinternationalchoice/" target="_blank" rel="noopener" aria-label="Instagram"><img src="iconos redes/instagram.png" alt=""></a>
@@ -771,6 +871,7 @@
         <ul>
           <li><a href="#nosotros">Nosotros</a></li>
           <li><a href="#programas">Programas</a></li>
+          <li><a href="#universidades">Universidades</a></li>
           <li><a href="#destinos">Destinos</a></li>
           <li><a href="#galeria">Galería</a></li>
           <li><a href="#equipo">Equipo</a></li>
