@@ -364,7 +364,24 @@
   .form-wrap .sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:22px;}
   .form-note{font-size:.84rem;color:var(--muted);margin-top:16px;text-align:center;}
 
-  /* FOOTER */
+    /* FORMULARIO LEADS */
+  .yic-form{background:#fff;border:1px solid var(--line);padding:36px 32px;display:grid;gap:16px;}
+  .yic-f{position:relative;display:flex;align-items:center;background:#fafafa;border:1px solid #dfe3e8;}
+  .yic-f:focus-within{border-color:var(--gold);}
+  .yic-f.req::after{content:"*";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#d00;font-weight:700;pointer-events:none;}
+  .yic-f input,.yic-f select{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;outline:0;padding:14px 38px 14px 18px;}
+  .yic-f input::placeholder{color:#8a95a3;}
+  .yic-f select{cursor:pointer;padding-right:18px;}
+  .yic-f select:has(option[value=""]:checked){color:#8a95a3;}
+  .yic-tel b{padding-left:18px;font-weight:500;color:var(--ink);}
+  .yic-tel input{padding-left:8px;}
+  .yic-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .yic-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+  .yic-btn{justify-self:start;background:var(--navy-deep);color:#fff;border:0;border-radius:999px;padding:14px 34px;font:600 1rem var(--sans);letter-spacing:.04em;cursor:pointer;}
+  .yic-btn:disabled{opacity:.6;cursor:wait;}
+  #yic-msg{margin:0;font-size:.92rem;}
+  #yic-msg.ok{color:#1d6b3a;}
+  #yic-msg.err{color:#b00020;}
   footer{background:var(--navy-deep);color:#c9d8e8;padding:90px 0 30px;position:relative;overflow:hidden;}
   .footer-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:70px;}
   .footer-brand .badge{width:110px;height:110px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
@@ -774,9 +791,68 @@
     <div class="form-wrap reveal" style="--d:120ms">
       <h3>Déjenos sus datos</h3>
       <p class="sub">Un asesor se pondrá en contacto con usted.</p>
-      <!-- Formulario de registro Kommo CRM -->
-      <script>!function(a,m,o,c,r,m){a[o+c]=a[o+c]||{setMeta:function(p){this.params=(this.params||[]).concat([p])}},a[o+r]=a[o+r]||function(f){a[o+r].f=(a[o+r].f||[]).concat([f])},a[o+r]({id:"1723935",hash:"d3aa49e25ada66a8251eef22d88678cf",locale:"es"}),a[o+m]=a[o+m]||function(f,k){a[o+m].f=(a[o+m].f||[]).concat([[f,k]])}}(window,0,"amo_forms_","params","load","loaded");</script>
-      <script id="amoforms_script_1723935" async="async" charset="utf-8" src="https://forms.kommo.com/forms/assets/js/amoforms.js?1786572423"></script>
+           <form id="yic-form" class="yic-form" novalidate>
+        <label class="yic-f req"><span class="yic-sr">Nombre completo</span>
+          <input type="text" name="nombre" placeholder="Nombre completo" autocomplete="name" maxlength="120" required></label>
+        <label class="yic-f yic-tel req"><span class="yic-sr">Teléfono</span>
+          <b>+593</b><input type="tel" name="telefono" placeholder="Teléfono" autocomplete="tel-national" inputmode="numeric" maxlength="12" required></label>
+        <label class="yic-f req"><span class="yic-sr">Correo</span>
+          <input type="email" name="correo" placeholder="Correo" autocomplete="email" maxlength="120" required></label>
+        <label class="yic-f req"><span class="yic-sr">Requerimiento o Programa de Interés</span>
+          <input type="text" name="programa" placeholder="Requerimiento o Programa de Interés" maxlength="200" required></label>
+        <label class="yic-f"><span class="yic-sr">Colegio</span>
+          <input type="text" name="colegio" placeholder="Colegio o institución (opcional)" maxlength="150"></label>
+        <label class="yic-f"><span class="yic-sr">¿Cómo se enteró de YIC?</span>
+          <select name="como_se_entero">
+            <option value="">¿Cómo se enteró de YIC? (opcional)</option>
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>TikTok</option>
+            <option>Google</option>
+            <option>WhatsApp</option>
+            <option>Recomendación de un amigo o familiar</option>
+            <option>Mi colegio</option>
+            <option>Evento o desayuno corporativo</option>
+            <option>Otro</option>
+          </select></label>
+        <input class="yic-hp" type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="yic-btn">ENVIAR</button>
+        <p id="yic-msg" role="status" aria-live="polite"></p>
+      </form>
+      <script>
+      (function(){
+        var URL_LEADS = 'https://script.google.com/macros/s/AKfycbw9Ci-6g6PzWTIo5U167lC0iVR9ipkmiAI8HC9RIIKUEi-4g14_oKisKfY8yL-835rv/exec';
+        var f = document.getElementById('yic-form'),
+            msg = document.getElementById('yic-msg'),
+            btn = f.querySelector('button');
+        f.addEventListener('submit', function(e){
+          e.preventDefault();
+          var d = new FormData(f);
+          var tel = String(d.get('telefono')).replace(/\D/g,'').replace(/^0+/,'');
+          if(!f.checkValidity() || tel.length !== 9){
+            msg.className = 'err';
+            msg.textContent = 'Revise sus datos: el teléfono debe tener 9 dígitos (ej. 991234567).';
+            return;
+          }
+          var body = new URLSearchParams();
+          ['nombre','correo','programa','colegio','como_se_entero','empresa_web'].forEach(function(k){ body.append(k, d.get(k) || ''); });
+          body.append('telefono', '+593' + tel);
+          btn.disabled = true; msg.className = ''; msg.textContent = 'Enviando…';
+          fetch(URL_LEADS, { method: 'POST', body: body })
+            .then(function(r){ return r.json(); })
+            .then(function(j){
+              if(!j.ok) throw new Error('fallo');
+              f.reset(); msg.className = 'ok';
+              msg.textContent = '¡Gracias! Un asesor se pondrá en contacto con usted.';
+            })
+            .catch(function(){
+              msg.className = 'err';
+              msg.textContent = 'No se pudo enviar. Inténtelo de nuevo o escríbanos por WhatsApp.';
+            })
+            .then(function(){ btn.disabled = false; });
+        });
+      })();
+      </script>
       <p class="form-note">Al enviar sus datos, un asesor de Your International Choice se pondrá en contacto con usted.</p>
     </div>
   </div>
